@@ -75,6 +75,7 @@ Run (every gauge and stick, or one set - mythos for the generic set, or a FORCES
   /Applications/Blender.app/Contents/MacOS/Blender --background --python build_measuring_gauges.py
   /Applications/Blender.app/Contents/MacOS/Blender --background --python build_measuring_gauges.py -- --force khorne
   /Applications/Blender.app/Contents/MacOS/Blender --background --python build_measuring_gauges.py -- --flat-sticks
+  /Applications/Blender.app/Contents/MacOS/Blender --background --python build_measuring_gauges.py -- --deployment
 
 Outputs land in output/<force>/, renders in output/<force>/renders/: the generic Mythos set in
 output/mythos/, each faction edition (small_<force>, medium_<force>) in output/<force>/.
@@ -1886,21 +1887,89 @@ def build_flat_stick(length_in):
     return carve_and_collect_inlay(shell, inserts, cutters, "flat_stick")
 
 
-def build_flat_sticks():
-    """Phase 5 into the current output dir. PLATE_T and INSERT_DEPTH are
-    swapped for the thin body and shallow top pockets because face_span,
-    reorient_for_print and the text/icon builders read them directly."""
+def with_flat_strip_dims(fn):
+    """Run fn with PLATE_T and INSERT_DEPTH swapped for the thin strip body
+    and shallow top pockets (phases 5-6) - face_span, reorient_for_print and
+    the text/icon builders read them directly."""
     global PLATE_T, INSERT_DEPTH
     family_t, PLATE_T = PLATE_T, FLAT_STICK_T
     family_depth, INSERT_DEPTH = INSERT_DEPTH, FLAT_TOP_DEPTH
     try:
+        fn()
+    finally:
+        PLATE_T = family_t
+        INSERT_DEPTH = family_depth
+
+
+def build_flat_sticks():
+    """Phase 5 into the current output dir."""
+    def run():
         for spec in FLAT_STICKS:
             clear_scene()
             base, inlay = build_flat_stick(spec["length_in"])
             export_piece(spec["name"], base, inlay)
-    finally:
-        PLATE_T = family_t
-        INSERT_DEPTH = family_depth
+    with_flat_strip_dims(run)
+
+
+# ============================================================
+# PHASE 6 - DEPLOYMENT ZONE MARKER (6" strip, one-sided)
+# ============================================================
+#
+# Same strip as phase 5 (width, thickness, raised top inlay over shallow
+# pockets), no underside marks. Top face reads "DEPLOYMENT ZONE" with a
+# down-pointing triangle either side: laid on the deployment line and read
+# from the owning player's table edge, the triangles point back into that
+# player's zone. One file for attacker and defender alike - the inlay colour
+# is picked in the slicer.
+
+DEPLOY_LENGTH_IN = 6
+DEPLOY_TEXT = "DEPLOYMENT ZONE"
+DEPLOY_TEXT_H = 7.0          # measured glyph height, not font size
+DEPLOY_TRI_W = 8.0
+DEPLOY_TRI_GAP = 4.0         # triangle-to-text gap
+DEPLOY_END_MARGIN = 6.0      # minimum clear body past each triangle
+
+
+def build_deployment_marker():
+    length = DEPLOY_LENGTH_IN * 25.4
+    half_l = length / 2.0
+
+    shell = _extrude_profile(rect_points(length, FLAT_STICK_W), 0.0, PLATE_T, "deploy_shell")
+    apply_bevel(shell, BEVEL_W, BEVEL_SEGMENTS)
+
+    probe = _build_flat_text_mesh(DEPLOY_TEXT, 10.0, INSERT_DEPTH)
+    probe_h = max(v.co.y for v in probe.data.vertices) - min(v.co.y for v in probe.data.vertices)
+    bpy.data.objects.remove(probe, do_unlink=True)
+    text_size = 10.0 * DEPLOY_TEXT_H / probe_h
+
+    inserts, cutters = [], []
+    text_w = None
+    for poke, bucket in ((FLAT_RAISE, inserts), (POCKET_POKE, cutters)):
+        glyphs, _, text_w = build_text_solid(DEPLOY_TEXT, text_size, 0.0, DEPLOY_TEXT_H / 2.0, False, poke=poke)
+        bucket.append(glyphs)
+
+    tri_cx = text_w / 2.0 + DEPLOY_TRI_GAP + DEPLOY_TRI_W / 2.0
+    assert tri_cx + DEPLOY_TRI_W / 2.0 + DEPLOY_END_MARGIN <= half_l, (
+        f"deployment marker: text {text_w:.1f}mm + triangles overrun the {length:.1f}mm strip")
+    tri_h = DEPLOY_TEXT_H
+    for sign in (-1.0, 1.0):
+        cx = sign * tri_cx
+        pts = [(cx - DEPLOY_TRI_W / 2.0, tri_h / 2.0), (cx, -tri_h / 2.0), (cx + DEPLOY_TRI_W / 2.0, tri_h / 2.0)]
+        for poke, bucket in ((FLAT_RAISE, inserts), (POCKET_POKE, cutters)):
+            offset, thickness = face_span(False, INSERT_DEPTH, poke)
+            bucket.append(_extrude_profile(pts, offset, thickness, f"deploy_tri_{sign:+.0f}"))
+
+    print(f"deployment marker: text {text_w:.1f}mm wide, triangles at x=+/-{tri_cx:.1f}mm")
+    return carve_and_collect_inlay(shell, inserts, cutters, "deploy")
+
+
+def build_deployment_markers():
+    """Phase 6 into the current output dir."""
+    def run():
+        clear_scene()
+        base, inlay = build_deployment_marker()
+        export_piece("deployment_zone", base, inlay)
+    with_flat_strip_dims(run)
 
 
 # ============================================================
@@ -2009,6 +2078,9 @@ def build_mythos():
     # Phase 5: the 3"/6"/9"/12" flat one-sided sticks.
     build_flat_sticks()
 
+    # Phase 6: the deployment zone marker.
+    build_deployment_markers()
+
 
 def build_force(force_name):
     """One FORCES entry's small/medium editions into output/<force>/."""
@@ -2021,6 +2093,10 @@ def main():
     if "--flat-sticks" in argv:
         set_output_force("mythos")
         build_flat_sticks()
+        return
+    if "--deployment" in argv:
+        set_output_force("mythos")
+        build_deployment_markers()
         return
     names = [argv[argv.index("--force") + 1]] if "--force" in argv else ["mythos", *FORCES]
     for name in names:
