@@ -74,6 +74,7 @@ inches in from the right edge."
 Run (every gauge and stick, or one set - mythos for the generic set, or a FORCES key):
   /Applications/Blender.app/Contents/MacOS/Blender --background --python build_measuring_gauges.py
   /Applications/Blender.app/Contents/MacOS/Blender --background --python build_measuring_gauges.py -- --force khorne
+  /Applications/Blender.app/Contents/MacOS/Blender --background --python build_measuring_gauges.py -- --flat-sticks
 
 Outputs land in output/<force>/, renders in output/<force>/renders/: the generic Mythos set in
 output/mythos/, each faction edition (small_<force>, medium_<force>) in output/<force>/.
@@ -1806,6 +1807,103 @@ def render_charge_stick_tri(name, base, inlay):
 
 
 # ============================================================
+# PHASE 5 - FLAT MEASURING STICKS (3"/6"/9"/12", 1/2" wide, one-sided)
+# ============================================================
+#
+# Plain thin strips, printed face-up. Top face: inch ticks measured in from
+# the right end and crossing the full width, the length numeral in the
+# left-most inch, the Mythos icon (no wordmark - it would be too thin to print
+# at this width) in the right-most inch, all clear of each other. Every top
+# insert stands FLAT_RAISE proud of the face: the insert is built with its
+# own outward overshoot, which face_span already provides via poke. Top and
+# underside pockets are both FLAT_TOP_DEPTH/FLAT_UNDER_DEPTH shallow (white
+# over black covers at 0.6), leaving the most body under each full-width tick.
+# Underside: each tick repeated as two short stubs in from the long edges,
+# leaving the middle of the strip solid body, so every inch keeps the full
+# FLAT_CORE_T + FLAT_UNDER_DEPTH of body under the top pocket across most of
+# its width.
+
+FLAT_TOP_DEPTH = 0.6
+FLAT_CORE_T = 1.8
+FLAT_UNDER_DEPTH = 0.6
+FLAT_STICK_T = FLAT_TOP_DEPTH + FLAT_CORE_T + FLAT_UNDER_DEPTH
+FLAT_STICK_W = 12.7          # 1/2"
+FLAT_TICK_THICK = 1.2
+FLAT_UNDER_STUB = 3.0        # underside stub length in from each long edge
+FLAT_RAISE = 0.6
+FLAT_NUM_H = 8.0             # measured glyph height, not font size
+FLAT_ICON_H = 8.0
+
+FLAT_STICKS = [
+    {"name": "stick_3in", "length_in": 3},
+    {"name": "stick_6in", "length_in": 6},
+    {"name": "stick_9in", "length_in": 9},
+    {"name": "stick_12in", "length_in": 12},
+]
+
+
+def build_flat_stick(length_in):
+    length = length_in * 25.4
+    half_l, half_w = length / 2.0, FLAT_STICK_W / 2.0
+
+    shell = _extrude_profile(rect_points(length, FLAT_STICK_W), 0.0, PLATE_T, "flat_stick_shell")
+    apply_bevel(shell, BEVEL_W, BEVEL_SEGMENTS)
+
+    inserts, cutters = [], []
+    top = ((FLAT_RAISE, inserts), (POCKET_POKE, cutters))
+
+    for n in range(1, length_in):
+        x = half_l - n * 25.4
+        for poke, bucket in top:
+            offset, thickness = face_span(False, INSERT_DEPTH, poke)
+            pts = rect_points(FLAT_TICK_THICK, FLAT_STICK_W, x=x, z=0.0)
+            bucket.append(_extrude_profile(pts, offset, thickness, f"flat_tick_{n}in"))
+        for poke, bucket in ((0.0, inserts), (POCKET_POKE, cutters)):
+            offset, thickness = face_span(True, FLAT_UNDER_DEPTH, poke)
+            for z in (-half_w + FLAT_UNDER_STUB / 2.0, half_w - FLAT_UNDER_STUB / 2.0):
+                pts = rect_points(FLAT_TICK_THICK, FLAT_UNDER_STUB, x=x, z=z)
+                bucket.append(_extrude_profile(pts, offset, thickness, f"flat_tick_{n}in_under_{z:.1f}"))
+
+    label = str(length_in)
+    probe = _build_flat_text_mesh(label, 10.0, INSERT_DEPTH)
+    probe_h = max(v.co.y for v in probe.data.vertices) - min(v.co.y for v in probe.data.vertices)
+    bpy.data.objects.remove(probe, do_unlink=True)
+    num_size = 10.0 * FLAT_NUM_H / probe_h
+    num_x = -half_l + 12.7
+    for poke, bucket in top:
+        glyph, _, glyph_w = build_text_solid(label, num_size, num_x, FLAT_NUM_H / 2.0, False, poke=poke)
+        bucket.append(glyph)
+    assert glyph_w < 25.4 - 2 * FLAT_TICK_THICK, f"numeral {label} ({glyph_w:.1f}mm) overruns its inch"
+
+    contours, content_aspect = crop_contours_to_content(load_contours(MYTHOS_CONTOURS_PATH))
+    icon_w = FLAT_ICON_H / content_aspect
+    assert icon_w < 25.4 - 2 * FLAT_TICK_THICK, f"icon ({icon_w:.1f}mm) overruns its inch"
+    icon_x = half_l - 12.7
+    for poke, bucket in top:
+        bucket.append(build_icon_solid(contours, icon_w, FLAT_ICON_H, icon_x, FLAT_ICON_H / 2.0,
+                                        False, "flat_stick_icon", poke=poke))
+
+    return carve_and_collect_inlay(shell, inserts, cutters, "flat_stick")
+
+
+def build_flat_sticks():
+    """Phase 5 into the current output dir. PLATE_T and INSERT_DEPTH are
+    swapped for the thin body and shallow top pockets because face_span,
+    reorient_for_print and the text/icon builders read them directly."""
+    global PLATE_T, INSERT_DEPTH
+    family_t, PLATE_T = PLATE_T, FLAT_STICK_T
+    family_depth, INSERT_DEPTH = INSERT_DEPTH, FLAT_TOP_DEPTH
+    try:
+        for spec in FLAT_STICKS:
+            clear_scene()
+            base, inlay = build_flat_stick(spec["length_in"])
+            export_piece(spec["name"], base, inlay)
+    finally:
+        PLATE_T = family_t
+        INSERT_DEPTH = family_depth
+
+
+# ============================================================
 # MAIN
 # ============================================================
 
@@ -1908,6 +2006,9 @@ def build_mythos():
         render_charge_stick_tri(spec["name"], base, inlay)
         export_tri_segment(spec["name"], base, inlay)
 
+    # Phase 5: the 3"/6"/9"/12" flat one-sided sticks.
+    build_flat_sticks()
+
 
 def build_force(force_name):
     """One FORCES entry's small/medium editions into output/<force>/."""
@@ -1917,6 +2018,10 @@ def build_force(force_name):
 
 def main():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+    if "--flat-sticks" in argv:
+        set_output_force("mythos")
+        build_flat_sticks()
+        return
     names = [argv[argv.index("--force") + 1]] if "--force" in argv else ["mythos", *FORCES]
     for name in names:
         assert name == "mythos" or name in FORCES, f"unknown force {name} - mythos or one of {', '.join(FORCES)}"
