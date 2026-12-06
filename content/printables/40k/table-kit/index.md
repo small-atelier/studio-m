@@ -69,6 +69,22 @@ The underside carries the Mythos logo, inlaid flush.
 
 {{< figure src="gallery/box_lid_as_dice_tray.png" caption="Lid flipped over as a dice tray" >}}
 
+## Full table set
+
+What goes on each table. Black base throughout; defender blue, attacker red.
+
+| Piece | Per table | Inlay |
+|---|---|---|
+| Token box (tokens, trays, box) | 1 | green |
+| [Deployment marker, straight](../../measuring-gauges/#deployment-markers) | 6 | 3 red, 3 blue |
+| [Deployment marker, curved](../../measuring-gauges/#deployment-markers) | 2 | 1 red, 1 blue |
+| [Flat sticks 3/6/9/12"](../../measuring-gauges/#flat-sticks) | 2 sets | red set, blue set |
+| [Small + Medium gauge](../../measuring-gauges/#small--medium-the-gauge-family) | 2 sets | red set, blue set |
+| [Charge stick 13"](../../measuring-gauges/#charge) | 2 | 1 red, 1 blue |
+| [Shooting stick 24"](../../measuring-gauges/#shooting-the-24-experiment) (2 segments) | 1 | white |
+| [Coherency ring 9"](../../measuring-gauges/#40k-deep-strike-and-coherency) | 1 | white |
+| [Deep Strike T 8"](../../measuring-gauges/#40k-deep-strike-and-coherency) | 1 | white |
+
 ## Downloads
 
 Each piece comes as a base + inlay STL pair and an Anycubic Slicer Next 3MF with both colours assigned (black base, white inlay); the box parts also have a plain 3MF. Swap the filaments in the slicer for other colours.

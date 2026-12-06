@@ -24,18 +24,19 @@ So what actually gets checked, and how often, differs a bit by game:
 | 2" | Unit coherency | common melee weapon range |
 | 3" | Pile-In / Consolidation | Pile-In |
 | 6" | common Move / abilities | common Move / abilities |
-| 9" | Deep Strike / Reinforcements | Reinforcements |
+| 8" | Deep Strike / Reinforcements | - |
+| 9" | Coherency: whole unit within 9" | Reinforcements |
 | 12"-48" | weapon ranges, short to very long | weapon ranges, short to very long |
 
 The two games mostly agree - ½, 1, 3, 6, and 9 all mean roughly the same thing in both. Where they genuinely differ: 40k has a dedicated 2" coherency check that AoS doesn't (AoS folds coherency into the same ½" as engagement), and AoS's short weapon brackets (1"/2") sit at values 40k doesn't really use the same way. Past 12" both games just have a long ladder of weapon ranges (12"/18"/24"/36"/48") - too many distinct values to print a gauge for each, and once you're checking something that far out a tape measure is genuinely fine again. 24" is the exception worth a dedicated piece - it's the single most common troop-weapon range in both games (lasgun, bolter, plasma gun in 40k, AoS's skybolt bow all sit there), everything past it stays a tape-measure job.
 
-Four kinds of piece cover the checks worth a dedicated tool: two fixed-edge gauges for the short-to-mid checks, a charge stick for the 2D6 roll, and a longer stick for that one common 24" check.
+Two fixed-edge gauges cover the short-to-mid checks, a charge stick the 2D6 roll, and a longer stick that one common 24" check. Flat sticks, deployment markers, and two 40K-only pieces for Deep Strike and coherency round out a table.
 
 ## Small & Medium: the gauge family
 
 **Small** packs four references onto one piece - ½", 1", 2", 3" - the checks that come up constantly: Engagement Range (1"), base-to-base, Pile-In (3"), and most of the short ability ranges in either game.
 
-**Medium** stretches the same idea out - 1", 3", 6", 9" - covering the longer, still-frequent checks: 9" for Deep Strike (a unit has to land more than 9" from every enemy model), 6" for common Move characteristics and aura ranges.
+**Medium** stretches the same idea out - 1", 3", 6", 9" - covering the longer, still-frequent checks: 9" for AoS reinforcements, 6" for common Move characteristics and aura ranges.
 
 Between the two, every edge you actually reach for - ½, 1, 2, 3, 6, 9 - is a real straight edge you lay flat against the check, not a position read off a scale.
 
@@ -65,6 +66,30 @@ A tape measure is still the right call for most of the table, but it gets floppy
 Still fresh off the printer - the open question is whether the glued joint holds up to real handling over time, not just whether it prints cleanly. Tape measure stays the fallback either way.
 
 {{< figure src="gallery/shooting_straighton.png" caption="Shooting" >}}
+
+## Flat sticks
+
+3", 6", 9" and 12" strips, ½" wide, with inch ticks across the top and the length at one end. For quick moves and ranges where a fixed gauge doesn't have the edge you need.
+
+{{< figure src="gallery/stick_12in_front.png" caption="Flat stick - 12\"" >}}
+
+## Deployment markers
+
+Lay a marker along the edge of a deployment zone, triangles pointing into the zone. The straight marker is 6" long. The curved one follows a 9" radius around the table centre, for maps like Search and Destroy where the zone stops 9" from the middle: its outer edge is the line. Print one colour per side.
+
+{{< figure src="gallery/deployment_zone_front.png" caption="Deployment marker - straight" >}}
+
+{{< figure src="gallery/deployment_zone_arc_front.png" caption="Deployment marker - curved, 9\" radius" >}}
+
+## 40K: Deep Strike and coherency
+
+**Deep Strike T:** put the tip on the nearest enemy base; the curved edge of the head is 8" from the tip. Set the unit up beyond that edge.
+
+**Coherency ring:** 9" across on the inside. Drop it over a unit: if every base touches the inside of the ring, every model is within 9" of every other. A unit that spills past the ring can still be in coherency; check those with a stick.
+
+{{< figure src="gallery/deep_strike_8in_front.png" caption="Deep Strike - 8\"" >}}
+
+{{< figure src="gallery/coherency_ring_9in_front.png" caption="Coherency ring - 9\"" >}}
 
 ## How it's built
 
@@ -97,6 +122,28 @@ Two segments, glue together at the tenon/socket joint before use.
 **Segment A** — [base](downloads/shooting_segment_a_base.stl) · [inlay](downloads/shooting_segment_a_inlay.stl) · [Anycubic 3MF](downloads/shooting_segment_a_anycubic.3mf)
 
 **Segment B** — [base](downloads/shooting_segment_b_base.stl) · [inlay](downloads/shooting_segment_b_inlay.stl) · [Anycubic 3MF](downloads/shooting_segment_b_anycubic.3mf)
+
+### Flat sticks
+
+**3"** — [base](downloads/stick_3in_base.stl) · [inlay](downloads/stick_3in_inlay.stl) · [Anycubic 3MF](downloads/stick_3in_anycubic.3mf)
+
+**6"** — [base](downloads/stick_6in_base.stl) · [inlay](downloads/stick_6in_inlay.stl) · [Anycubic 3MF](downloads/stick_6in_anycubic.3mf)
+
+**9"** — [base](downloads/stick_9in_base.stl) · [inlay](downloads/stick_9in_inlay.stl) · [Anycubic 3MF](downloads/stick_9in_anycubic.3mf)
+
+**12"** — [base](downloads/stick_12in_base.stl) · [inlay](downloads/stick_12in_inlay.stl) · [Anycubic 3MF](downloads/stick_12in_anycubic.3mf)
+
+### Deployment markers
+
+**Straight** — [base](downloads/deployment_zone_base.stl) · [inlay](downloads/deployment_zone_inlay.stl) · [Anycubic 3MF](downloads/deployment_zone_anycubic.3mf)
+
+**Curved (9" radius)** — [base](downloads/deployment_zone_arc_base.stl) · [inlay](downloads/deployment_zone_arc_inlay.stl) · [Anycubic 3MF](downloads/deployment_zone_arc_anycubic.3mf)
+
+### 40K: Deep Strike and coherency
+
+**Deep Strike T (8")** — [base](downloads/deep_strike_8in_base.stl) · [inlay](downloads/deep_strike_8in_inlay.stl) · [Anycubic 3MF](downloads/deep_strike_8in_anycubic.3mf)
+
+**Coherency ring (9")** — [base](downloads/coherency_ring_9in_base.stl) · [inlay](downloads/coherency_ring_9in_inlay.stl) · [Anycubic 3MF](downloads/coherency_ring_9in_anycubic.3mf)
 
 ### Script
 
