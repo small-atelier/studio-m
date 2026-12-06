@@ -24,5 +24,7 @@
   "w40k_lc_shield": {"path": "w40k_lc_shield.png", "note": "Lucide (ISC), rendered at stroke 2.6/24 - w40k table tokens"},
   "w40k_lc_lock": {"path": "w40k_lc_lock.png", "note": "Lucide (ISC), rendered at stroke 2.6/24 - w40k table tokens"},
   "w40k_lc_half": {"path": "w40k_lc_half.png", "note": "half-filled ring drawn to match the Lucide stroke - w40k table tokens (half-strength)"},
-  "w40k_lc_heart": {"path": "w40k_lc_heart.png", "note": "Lucide (ISC), rendered at stroke 2.6/24 and filled - w40k table tokens (wound trays)"}
+  "w40k_lc_heart": {"path": "w40k_lc_heart.png", "note": "Lucide (ISC), rendered at stroke 2.6/24 and filled - w40k table tokens (wound trays)"},
+  "w40k_lc_swords": {"path": "w40k_lc_swords.png", "note": "Lucide (ISC), rendered at stroke 2.6/24 - w40k card box (attacker well)"},
+  "w40k_lc_refresh-cw": {"path": "w40k_lc_refresh-cw.png", "note": "Lucide (ISC), rendered at stroke 2.6/24 - w40k card box (mission well)"}
 }
