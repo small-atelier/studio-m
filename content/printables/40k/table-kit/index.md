@@ -13,49 +13,51 @@ One box per table for Warhammer 40,000 (11th edition), shared by both players an
 
 ---
 
-The kit covers what a 40K game needs to track on the table but can't be seen from the models: which units advanced or fell back this turn, which are at half-strength or battle-shocked, who controls each objective and whether it's secured, and where the mission's operation markers are. Abilities printed on a datasheet don't get tokens; they're always true and the datasheet already says so.
+The kit covers what a 40K game needs to track on the table but can't be seen from the models: which units advanced or fell back this turn, which are at half-strength or battle-shocked, who controls each objective and whether it's secured, and where the mission's operation markers are.
 
-Every token is two-colour, double-sided, 3mm thick, with the icon inlaid flush on both faces. The icons are [Lucide](https://lucide.dev) line icons, chosen for strokes thick enough to print cleanly at 17mm.
+Every token is double-sided, with an icon on each face.
 
 ## What's in the kit
 
-**Hex tokens** (33mm, the Spearhead kits' hex): one icon per face. Each goes beside the unit or on the objective it marks.
+**Hex tokens:** each goes beside the unit or on the objective it marks.
 
 | Token | Front | Back | Print | Use |
 |---|---|---|---|---|
-| Movement | Advanced (») | Fell Back (↶) | ×6 | Beside a unit that advanced or fell back - it can't shoot or charge this turn. Clear at the end of the turn. |
-| Shock | Half-strength (◐) | Battle-shocked (skull) | ×6 | Mark a unit as it drops to half-strength. In the Command phase it takes a battle-shock test: flip it on a fail, remove it when the unit recovers. |
-| Stance | Stationary (anchor) | Hidden (crossed eye) | ×6 | Stationary for Indirect Fire units that didn't move; Hidden for a unit that made no ranged attacks this turn or the last. |
+| Movement | Advanced (») | Fell Back (↶) | ×6 | Beside a unit when it advances or falls back, as a reminder for the rest of the turn. Clear at the end of the turn. |
+| Shock | Half-strength (◐) | Battle-shocked (skull) | ×6 | Mark a unit when it drops to half-strength. If it fails its battle-shock test in the Command phase, flip it to the skull; flip it back when the shock ends. Remove it only if the unit gets back above half-strength. |
+| Stance | Stationary (anchor) | Hidden (crossed eye) | ×6 | Stationary for a unit that stayed still this turn; Hidden for a unit that counts as hidden. |
 | Control | Attacker (sword) | Defender (shield) | ×6 | On an objective, the controlling player's side up. Flip it when control changes. |
 
-**Square tokens** (30mm):
+**Square tokens:**
 
 | Token | Front | Back | Print | Use |
 |---|---|---|---|---|
 | Secured | Padlock | Padlock | ×4 | Stacked on a control token: the objective stays with that player with no models in range, until the opponent takes it. |
 | Operation 1-5 | Sword + number | Shield + number | ×2 of each | The mission deck's operation markers. Each player places theirs with their own side up; the mission card says what a marker means. The number names it: "I'm removing your 3". |
 
-Two of each number means both players can have the same number out at once. Five per player covers the most any mission card places.
+Ten in total, five for each player.
 
-**Wound trays:** the arrow-shaped tray from the Spearhead kits, sized for 12mm d6, with a filled heart on the arrowhead. The die shows the damage on the unit's currently wounded model, and the arrow points at the unit.
+**Wound trays:** arrow-shaped, for 12mm d6. The die shows the damage on the unit's currently wounded model, and the arrow points at the unit.
 
-| Tray | Size | Print | Use |
+| Tray | Dice | Print | Use |
 |---|---|---|---|
-| Single | 18×36×6.5mm, one die | ×2 | Characters and small vehicles |
-| Double | 33.4×36×6.5mm, two dice | ×1 | Models with more than 6 wounds - read the two dice together, up to 12 |
+| Single | 1 | ×6 | Characters and small vehicles |
+| Double | 2 | ×3 | Models with more than 6 wounds - read the two dice together, up to 12 |
 
 {{< carousel images="gallery/*" aspectRatio="1-1" interval="3000" >}}
 
 ## The box
 
-The box has the same footprint and lid as the Spearhead boxes (165.5×131.2×24.5mm) but its own layout instead of the card slot, mirrored front to back. Every well is 22mm deep; a token well holds a stack of 7.
+The box is 165.5×131.2×24.5mm and holds the whole kit plus loose dice.
 
-| Well | Holds | Lift notch |
-|---|---|---|
-| Back and front wall, 2 hex wells each | Movement, Shock, Stance, Control (6 each) | Back / front wall |
-| Left wall, 3 square wells | Secured (4), Operations 1-5 per player (5 + 5) | Left wall |
-| Right wall, 3 tray wells | Single, double, single - tips pointing in | Right wall |
-| Center, dice well (85×51mm) | Loose dice | None - dice would roll out; tip them out |
+| Well | Holds |
+|---|---|
+| Back and front wall, 2 hex wells each | Movement, Shock, Stance, Control (6 each) |
+| Left wall, 3 square wells | Secured (4), Operations 1-5 per player (5 + 5) |
+| Right wall, 3 tray wells | Single (3), double (3), single (3) |
+| Center, dice well | Loose dice |
+
+Every token and tray well has a finger notch in the box wall to lift the stack out.
 
 The underside carries the Mythos logo, inlaid flush.
 
@@ -69,7 +71,7 @@ The underside carries the Mythos logo, inlaid flush.
 
 ## Downloads
 
-Each piece comes as a base + inlay STL pair and an `_anycubic.3mf` (Anycubic Slicer Next's own per-part filament metadata); the box parts also have a plain `.3mf`. Everything prints in two colours, black base in slot 1 and white inlay in slot 2 - set `BASE_EXTRUDER_SLOT`/`INLAY_EXTRUDER_SLOT` in the scripts to whatever's loaded, or swap the filaments in the slicer.
+Each piece comes as a base + inlay STL pair and an Anycubic Slicer Next 3MF with both colours assigned (black base, white inlay); the box parts also have a plain 3MF. Swap the filaments in the slicer for other colours.
 
 **Hex tokens** (×6 each):
 
@@ -89,19 +91,23 @@ Each piece comes as a base + inlay STL pair and an `_anycubic.3mf` (Anycubic Sli
 
 **Trays:**
 
-- Single (×2) — [base](downloads/wound_tray_base.stl) · [inlay](downloads/wound_tray_inlay.stl) · [Anycubic 3MF](downloads/wound_tray_anycubic.3mf)
-- Double (×1) — [base](downloads/wound_tray_double_base.stl) · [inlay](downloads/wound_tray_double_inlay.stl) · [Anycubic 3MF](downloads/wound_tray_double_anycubic.3mf)
+- Single (×6) — [base](downloads/wound_tray_base.stl) · [inlay](downloads/wound_tray_inlay.stl) · [Anycubic 3MF](downloads/wound_tray_anycubic.3mf)
+- Double (×3) — [base](downloads/wound_tray_double_base.stl) · [inlay](downloads/wound_tray_double_inlay.stl) · [Anycubic 3MF](downloads/wound_tray_double_anycubic.3mf)
 
 **Box:**
 
 - Base — [base](downloads/box_base_base.stl) · [inlay](downloads/box_base_inlay.stl) · [Anycubic 3MF](downloads/box_base_anycubic.3mf) · [plain 3MF](downloads/box_base.3mf)
 - Lid — [base](downloads/box_lid_base.stl) · [inlay](downloads/box_lid_inlay.stl) · [Anycubic 3MF](downloads/box_lid_anycubic.3mf) · [plain 3MF](downloads/box_lid.3mf)
 
-**Scripts** (Blender, headless) for adjusting sizes or counts: [build_w40k_table_tokens.py]({{< script "army-tokens/build_w40k_table_tokens.py" >}}) · [build_spearhead_box.py]({{< script "spearhead-box/build_spearhead_box.py" >}}) (`-- --force w40k_table`) · [extract_icon_contours.py]({{< script "icon-trace/extract_icon_contours.py" >}})
-
-**Icon contours** (the scripts read them by relative path, so keep the folder layout from these URLs): [w40k_lc_chevrons-right_contours.json]({{< script "assets/icons/w40k_lc_chevrons-right_contours.json" >}}) · [w40k_lc_undo-2_contours.json]({{< script "assets/icons/w40k_lc_undo-2_contours.json" >}}) · [w40k_lc_half_contours.json]({{< script "assets/icons/w40k_lc_half_contours.json" >}}) · [w40k_lc_skull_contours.json]({{< script "assets/icons/w40k_lc_skull_contours.json" >}}) · [w40k_lc_anchor_contours.json]({{< script "assets/icons/w40k_lc_anchor_contours.json" >}}) · [w40k_lc_eye-off_contours.json]({{< script "assets/icons/w40k_lc_eye-off_contours.json" >}}) · [w40k_lc_sword_contours.json]({{< script "assets/icons/w40k_lc_sword_contours.json" >}}) · [w40k_lc_shield_contours.json]({{< script "assets/icons/w40k_lc_shield_contours.json" >}}) · [w40k_lc_lock_contours.json]({{< script "assets/icons/w40k_lc_lock_contours.json" >}}) · [w40k_lc_heart_contours.json]({{< script "assets/icons/w40k_lc_heart_contours.json" >}}) · [dice_roll_contours.json]({{< script "assets/icons/dice_roll_contours.json" >}}) · [logo_contours_v5.json]({{< script "card-stand/logo_contours_v5.json" >}})
-
 ## Rules
 
 - [Core rules, 11th edition (Wahapedia)](https://wahapedia.ru/wh40k11ed/the-rules/core-rules/)
 - [Chapter Approved Mission Deck 2026-27 (Wahapedia)](https://wahapedia.ru/wh40k11ed/the-rules/mission-deck-2026-27/)
+
+## Remix
+
+Icons from [Lucide](https://lucide.dev).
+
+**Scripts** (Blender, headless) for adjusting sizes or counts: [build_w40k_table_tokens.py]({{< script "army-tokens/build_w40k_table_tokens.py" >}}) · [build_spearhead_box.py]({{< script "spearhead-box/build_spearhead_box.py" >}}) (`-- --force w40k_table`) · [extract_icon_contours.py]({{< script "icon-trace/extract_icon_contours.py" >}})
+
+**Icon contours** (the scripts read them by relative path, so keep the folder layout from these URLs): [w40k_lc_chevrons-right_contours.json]({{< script "assets/icons/w40k_lc_chevrons-right_contours.json" >}}) · [w40k_lc_undo-2_contours.json]({{< script "assets/icons/w40k_lc_undo-2_contours.json" >}}) · [w40k_lc_half_contours.json]({{< script "assets/icons/w40k_lc_half_contours.json" >}}) · [w40k_lc_skull_contours.json]({{< script "assets/icons/w40k_lc_skull_contours.json" >}}) · [w40k_lc_anchor_contours.json]({{< script "assets/icons/w40k_lc_anchor_contours.json" >}}) · [w40k_lc_eye-off_contours.json]({{< script "assets/icons/w40k_lc_eye-off_contours.json" >}}) · [w40k_lc_sword_contours.json]({{< script "assets/icons/w40k_lc_sword_contours.json" >}}) · [w40k_lc_shield_contours.json]({{< script "assets/icons/w40k_lc_shield_contours.json" >}}) · [w40k_lc_lock_contours.json]({{< script "assets/icons/w40k_lc_lock_contours.json" >}}) · [w40k_lc_heart_contours.json]({{< script "assets/icons/w40k_lc_heart_contours.json" >}}) · [dice_roll_contours.json]({{< script "assets/icons/dice_roll_contours.json" >}}) · [logo_contours_v5.json]({{< script "card-stand/logo_contours_v5.json" >}})
