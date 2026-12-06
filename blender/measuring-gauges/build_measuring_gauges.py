@@ -76,6 +76,8 @@ Run (every gauge and stick, or one set - mythos for the generic set, or a FORCES
   /Applications/Blender.app/Contents/MacOS/Blender --background --python build_measuring_gauges.py -- --force khorne
   /Applications/Blender.app/Contents/MacOS/Blender --background --python build_measuring_gauges.py -- --flat-sticks
   /Applications/Blender.app/Contents/MacOS/Blender --background --python build_measuring_gauges.py -- --deployment
+  /Applications/Blender.app/Contents/MacOS/Blender --background --python build_measuring_gauges.py -- --deep-strike
+  /Applications/Blender.app/Contents/MacOS/Blender --background --python build_measuring_gauges.py -- --coherency
 
 Outputs land in output/<force>/, renders in output/<force>/renders/: the generic Mythos set in
 output/mythos/, each faction edition (small_<force>, medium_<force>) in output/<force>/.
@@ -126,6 +128,7 @@ OUTPUT_ROOT = os.path.join(SCRIPT_DIR, "output")
 EXPORT_DIR = None
 RENDER_DIR = None
 RENDER_RESOLUTION = (1600, 700)
+SQUARE_RENDER_RESOLUTION = (1200, 1200)   # pieces as tall as they are wide (deep strike T, ring)
 
 BASE_COLOR = (0.05, 0.05, 0.05, 1.0)   # preview only - black plate
 INLAY_COLOR = (1.0, 1.0, 1.0, 1.0)     # preview only - white ticks/numerals/badge
@@ -621,7 +624,7 @@ def setup_camera_and_light(center, distance, ortho_scale, from_back=False):
     return cam, light
 
 
-def render_face(name, from_back=False):
+def render_face(name, from_back=False, resolution=RENDER_RESOLUTION):
     center, size = compute_scene_bounds()
     distance = size * 1.2
     cam, light = setup_camera_and_light(center, distance, size * 1.1, from_back=from_back)
@@ -630,7 +633,7 @@ def render_face(name, from_back=False):
         scene.render.engine = 'BLENDER_EEVEE_NEXT'
     except TypeError:
         scene.render.engine = 'BLENDER_EEVEE'
-    scene.render.resolution_x, scene.render.resolution_y = RENDER_RESOLUTION
+    scene.render.resolution_x, scene.render.resolution_y = resolution
     scene.render.filepath = os.path.join(RENDER_DIR, f"{name}.png")
     bpy.ops.render.render(write_still=True)
     print(f"Rendered {scene.render.filepath}")
@@ -692,7 +695,7 @@ def build_rune_badge(cx, cz, mirror, tag, icon_h, contours_path):
     return inserts, cutters
 
 
-def export_piece(name, base, inlay, inlay_color=INLAY_COLOR):
+def export_piece(name, base, inlay, inlay_color=INLAY_COLOR, render_resolution=RENDER_RESOLUTION):
     base_vol, inlay_vol = mesh_volume(base), mesh_volume(inlay)
     base_nm, inlay_nm = nonmanifold_fraction(base), nonmanifold_fraction(inlay)
     print(f"{name}: base volume={base_vol:.1f}mm3 (non-manifold {base_nm:.4f})  "
@@ -705,8 +708,8 @@ def export_piece(name, base, inlay, inlay_color=INLAY_COLOR):
 
     # Render BEFORE reorienting - the render camera uses the build orientation
     # (Y = thickness), same as every other project's render step in this repo.
-    render_face(f"{name}_front", from_back=False)
-    render_face(f"{name}_back", from_back=True)
+    render_face(f"{name}_front", from_back=False, resolution=render_resolution)
+    render_face(f"{name}_back", from_back=True, resolution=render_resolution)
 
     reorient_for_print(base)
     reorient_for_print(inlay)
@@ -1930,7 +1933,7 @@ DEPLOY_TRI_GAP = 4.0         # triangle-to-text gap
 DEPLOY_END_MARGIN = 6.0      # minimum clear body past each triangle
 
 
-def build_deployment_marker():
+def build_deployment_marker(return_parts=False):
     length = DEPLOY_LENGTH_IN * 25.4
     half_l = length / 2.0
 
@@ -1960,15 +1963,227 @@ def build_deployment_marker():
             bucket.append(_extrude_profile(pts, offset, thickness, f"deploy_tri_{sign:+.0f}"))
 
     print(f"deployment marker: text {text_w:.1f}mm wide, triangles at x=+/-{tri_cx:.1f}mm")
+    if return_parts:
+        return shell, inserts, cutters
     return carve_and_collect_inlay(shell, inserts, cutters, "deploy")
 
 
+def bend_objects(objs, radius):
+    """Wrap straight-strip geometry onto an arc: x runs along the arc, z
+    toward its centre at (0, radius). The origin stays put and the map is
+    identity to first order there, so orientation (normals) is preserved."""
+    for obj in objs:
+        bm = bmesh.new()
+        bm.from_mesh(obj.data)
+        for v in bm.verts:
+            x, y, z = v.co
+            theta, rho = x / radius, radius - z
+            v.co = (rho * math.sin(theta), y, radius - rho * math.cos(theta))
+        bm.normal_update()
+        bm.to_mesh(obj.data)
+        bm.free()
+
+
+def arc_points(cx, cz, r, a0, a1, step_deg=0.5):
+    """Points on a circle around (cx, cz), angle measured from +z toward +x,
+    a0 -> a1 inclusive (either direction)."""
+    n = max(2, int(abs(math.degrees(a1 - a0)) / step_deg) + 1)
+    return [(cx + r * math.sin(a0 + (a1 - a0) * i / (n - 1)),
+             cz + r * math.cos(a0 + (a1 - a0) * i / (n - 1))) for i in range(n)]
+
+
+# ------------------------------------------------------------
+# PHASE 6b - CURVED DEPLOYMENT ZONE MARKER (9" radius arc)
+# ------------------------------------------------------------
+#
+# For deployment maps whose zone stops on a circle around the table centre
+# (Search and Destroy: 9" radius). The phase 6 strip, bent so its convex
+# edge sits exactly on the 9" circle: laid with that edge on the line, the
+# strip covers the no-man's-land side and the triangles point out into the
+# zone, same reading as the straight marker.
+
+DEPLOY_ARC_RADIUS = 9 * 25.4     # zone edge = the strip's convex (outer) edge
+
+
+def build_deployment_marker_arc():
+    length = DEPLOY_LENGTH_IN * 25.4
+    r_mid = DEPLOY_ARC_RADIUS - FLAT_STICK_W / 2.0
+    half_a = (length / 2.0) / r_mid
+    outer = arc_points(0.0, r_mid, DEPLOY_ARC_RADIUS, math.pi + half_a, math.pi - half_a)
+    inner = arc_points(0.0, r_mid, DEPLOY_ARC_RADIUS - FLAT_STICK_W, math.pi - half_a, math.pi + half_a)
+    shell = _extrude_profile(outer + inner, 0.0, PLATE_T, "deploy_arc_shell")
+    apply_bevel(shell, BEVEL_W, BEVEL_SEGMENTS)
+
+    # Same inserts as the straight marker, built straight then wrapped onto
+    # the strip's centre line - the throwaway straight shell goes.
+    straight_shell, inserts, cutters = build_deployment_marker(return_parts=True)
+    bpy.data.objects.remove(straight_shell, do_unlink=True)
+    bend_objects(inserts + cutters, r_mid)
+    print(f"curved deployment marker: outer edge r={DEPLOY_ARC_RADIUS:.1f}mm, "
+          f"arc {math.degrees(2 * half_a):.1f} deg along the centre line")
+    return carve_and_collect_inlay(shell, inserts, cutters, "deploy_arc")
+
+
 def build_deployment_markers():
-    """Phase 6 into the current output dir."""
+    """Phase 6 + 6b into the current output dir."""
     def run():
         clear_scene()
         base, inlay = build_deployment_marker()
         export_piece("deployment_zone", base, inlay)
+        clear_scene()
+        base, inlay = build_deployment_marker_arc()
+        export_piece("deployment_zone_arc", base, inlay)
+    with_flat_strip_dims(run)
+
+
+# ============================================================
+# PHASE 7 - DEEP STRIKE T (8")
+# ============================================================
+#
+# Tip on the enemy model's base, the head's convex edge is exactly 8" from
+# the tip: set up beyond that edge. The shaft tapers to the measuring point
+# and flares into the head (no sharp inside corner at the T joint). Top
+# face: "8" in the head, the Mythos icon on the shaft.
+
+DEEP_STRIKE_IN = 8
+DS_HEAD_CHORD = 4 * 25.4     # outer-edge chord
+DS_HEAD_D = 16.0             # head depth, radially
+DS_TAPER_L = 40.0            # point -> full shaft width
+DS_FLARE = 6.0               # shaft-to-head 45 deg flare, each side
+DS_ICON_Z = 120.0            # icon centre, mm from the tip
+
+
+def _deep_strike_shell(r):
+    ri = r - DS_HEAD_D
+    hw = FLAT_STICK_W / 2.0
+    head_a = math.asin((DS_HEAD_CHORD / 2.0) / r)
+    flare_x = hw + DS_FLARE
+    flare_a = math.asin(flare_x / ri)
+    flare_z0 = ri * math.cos(flare_a) - DS_FLARE
+
+    right = [(hw, DS_TAPER_L), (hw, flare_z0)] + arc_points(0.0, 0.0, ri, flare_a, head_a)
+    outer = arc_points(0.0, 0.0, r, head_a, -head_a)
+    left = arc_points(0.0, 0.0, ri, -head_a, -flare_a) + [(-hw, flare_z0), (-hw, DS_TAPER_L)]
+    shell = _extrude_profile([(0.0, 0.0)] + right + outer + left, 0.0, PLATE_T, "deep_strike_shell")
+    apply_bevel(shell, BEVEL_W, BEVEL_SEGMENTS)
+    return shell
+
+
+def build_deep_strike():
+    # The bevel blunts the needle tip back from z=0, which would leave the
+    # physical tip-to-edge distance short of 8" (the wrong side for "more than
+    # 8""). Measure the bevelled tip and push the head out by that much.
+    r = DEEP_STRIKE_IN * 25.4
+    probe = _deep_strike_shell(r)
+    setback = min(v.co.z for v in probe.data.vertices)
+    bpy.data.objects.remove(probe, do_unlink=True)
+    shell = _deep_strike_shell(r + setback)
+    tip_z = min(v.co.z for v in shell.data.vertices)
+    edge_z = max(v.co.z for v in shell.data.vertices)
+    assert edge_z - tip_z >= r - 0.01, f"deep strike: tip to edge {edge_z - tip_z:.2f}mm < {r:.1f}mm"
+
+    inserts, cutters = [], []
+    top = ((FLAT_RAISE, inserts), (POCKET_POKE, cutters))
+    label = str(DEEP_STRIKE_IN)
+    probe = _build_flat_text_mesh(label, 10.0, INSERT_DEPTH)
+    probe_h = max(v.co.y for v in probe.data.vertices) - min(v.co.y for v in probe.data.vertices)
+    bpy.data.objects.remove(probe, do_unlink=True)
+    num_size = 10.0 * FLAT_NUM_H / probe_h
+    head_mid = r - DS_HEAD_D / 2.0
+    for poke, bucket in top:
+        glyph, _, _ = build_text_solid(label, num_size, 0.0, head_mid + FLAT_NUM_H / 2.0, False, poke=poke)
+        bucket.append(glyph)
+
+    contours, content_aspect = crop_contours_to_content(load_contours(MYTHOS_CONTOURS_PATH))
+    icon_w = FLAT_ICON_H / content_aspect
+    assert icon_w < FLAT_STICK_W - 2.0, f"icon ({icon_w:.1f}mm) too wide for the {FLAT_STICK_W}mm shaft"
+    for poke, bucket in top:
+        bucket.append(build_icon_solid(contours, icon_w, FLAT_ICON_H, 0.0, DS_ICON_Z + FLAT_ICON_H / 2.0,
+                                        False, "deep_strike_icon", poke=poke))
+
+    print(f"deep strike: tip -> head edge {r:.1f}mm, head chord {DS_HEAD_CHORD:.1f}mm")
+    return carve_and_collect_inlay(shell, inserts, cutters, "deep_strike")
+
+
+def build_deep_strikes():
+    """Phase 7 into the current output dir."""
+    def run():
+        clear_scene()
+        base, inlay = build_deep_strike()
+        export_piece("deep_strike_8in", base, inlay, render_resolution=SQUARE_RENDER_RESOLUTION)
+    with_flat_strip_dims(run)
+
+
+# ============================================================
+# PHASE 8 - COHERENCY RING (9" across, inside)
+# ============================================================
+#
+# Laid over a unit: if every model's base touches the inside of the ring,
+# every model is within 9" of every other one. The ring proves that half of
+# coherency; a unit can still be legal while spilling past the ring.
+# Narrower than the strips so it stays on a 260mm bed with room to spare.
+# Top face: "9" at the bottom of the ring, the Mythos icon at the top.
+
+COHERENCY_IN = 9
+RING_W = 10.0
+RING_NUM_H = 7.0
+RING_ICON_H = 7.0
+
+
+def _extrude_annulus(r_in, r_out, thickness, name, segments=360):
+    bm = bmesh.new()
+    outer = [bm.verts.new((r_out * math.sin(2 * math.pi * i / segments), 0.0,
+                           r_out * math.cos(2 * math.pi * i / segments))) for i in range(segments)]
+    inner = [bm.verts.new((r_in * math.sin(2 * math.pi * i / segments), 0.0,
+                           r_in * math.cos(2 * math.pi * i / segments))) for i in range(segments)]
+    faces = [bm.faces.new((outer[i], outer[(i + 1) % segments], inner[(i + 1) % segments], inner[i]))
+             for i in range(segments)]
+    result = bmesh.ops.extrude_face_region(bm, geom=faces)
+    new_verts = [v for v in result['geom'] if isinstance(v, bmesh.types.BMVert)]
+    bmesh.ops.translate(bm, vec=(0.0, thickness, 0.0), verts=new_verts)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.normal_update()
+    mesh = bpy.data.meshes.new(name)
+    bm.to_mesh(mesh)
+    bm.free()
+    obj = bpy.data.objects.new(name, mesh)
+    bpy.context.collection.objects.link(obj)
+    return obj
+
+
+def build_coherency_ring():
+    r_in = COHERENCY_IN * 25.4 / 2.0
+    r_mid = r_in + RING_W / 2.0
+    shell = _extrude_annulus(r_in, r_in + RING_W, PLATE_T, "coherency_shell")
+    apply_bevel(shell, BEVEL_W, BEVEL_SEGMENTS)
+
+    inserts, cutters = [], []
+    top = ((FLAT_RAISE, inserts), (POCKET_POKE, cutters))
+    label = str(COHERENCY_IN)
+    probe = _build_flat_text_mesh(label, 10.0, INSERT_DEPTH)
+    probe_h = max(v.co.y for v in probe.data.vertices) - min(v.co.y for v in probe.data.vertices)
+    bpy.data.objects.remove(probe, do_unlink=True)
+    num_size = 10.0 * RING_NUM_H / probe_h
+    for poke, bucket in top:
+        glyph, _, _ = build_text_solid(label, num_size, 0.0, -r_mid + RING_NUM_H / 2.0, False, poke=poke)
+        bucket.append(glyph)
+
+    contours, content_aspect = crop_contours_to_content(load_contours(MYTHOS_CONTOURS_PATH))
+    icon_w = RING_ICON_H / content_aspect
+    for poke, bucket in top:
+        bucket.append(build_icon_solid(contours, icon_w, RING_ICON_H, 0.0, r_mid + RING_ICON_H / 2.0,
+                                        False, "coherency_icon", poke=poke))
+
+    print(f"coherency ring: inside {2 * r_in:.1f}mm, outside {2 * (r_in + RING_W):.1f}mm")
+    return carve_and_collect_inlay(shell, inserts, cutters, "coherency")
+
+
+def build_coherency_rings():
+    """Phase 8 into the current output dir."""
+    def run():
+        clear_scene()
+        base, inlay = build_coherency_ring()
+        export_piece("coherency_ring_9in", base, inlay, render_resolution=SQUARE_RENDER_RESOLUTION)
     with_flat_strip_dims(run)
 
 
@@ -2078,8 +2293,14 @@ def build_mythos():
     # Phase 5: the 3"/6"/9"/12" flat one-sided sticks.
     build_flat_sticks()
 
-    # Phase 6: the deployment zone marker.
+    # Phase 6/6b: the straight and curved deployment zone markers.
     build_deployment_markers()
+
+    # Phase 7: the 8" deep strike T.
+    build_deep_strikes()
+
+    # Phase 8: the 9" coherency ring.
+    build_coherency_rings()
 
 
 def build_force(force_name):
@@ -2097,6 +2318,14 @@ def main():
     if "--deployment" in argv:
         set_output_force("mythos")
         build_deployment_markers()
+        return
+    if "--deep-strike" in argv:
+        set_output_force("mythos")
+        build_deep_strikes()
+        return
+    if "--coherency" in argv:
+        set_output_force("mythos")
+        build_coherency_rings()
         return
     names = [argv[argv.index("--force") + 1]] if "--force" in argv else ["mythos", *FORCES]
     for name in names:
