@@ -69,6 +69,22 @@ The underside carries the Mythos logo, inlaid flush.
 
 {{< figure src="gallery/box_lid_as_dice_tray.png" caption="Lid flipped over as a dice tray" >}}
 
+## Dice box
+
+A full pack of 36 × 12mm d6, flat in a 4 × 9 tray. The lip is half a die high: grip a row by its two end dice and all four come out together. The dice icon on the lid marks which way up. One per player.
+
+{{< figure src="gallery/dice_box_with_dice.png" caption="Dice box, filled" >}}
+
+{{< figure src="gallery/dice_box_lid_top.png" caption="Dice box lid" >}}
+
+## Mission card box
+
+The mission deck's cards (70 × 122mm, unsleeved) in three wells, laid out the way the players sit: defender secondaries on the left (shield), mission and layout cards in the middle (arrows), attacker secondaries on the right (swords). A half-circle cut-out at each end of a well gets a finger under the stack.
+
+{{< figure src="gallery/card_box_base.png" caption="Mission card box: defender, mission, attacker" >}}
+
+{{< figure src="gallery/card_box_lid_top.png" caption="Mission card box lid" >}}
+
 ## Full table set
 
 What goes on each table. Black base throughout; defender blue, attacker red.
@@ -76,6 +92,8 @@ What goes on each table. Black base throughout; defender blue, attacker red.
 | Piece | Per table | Inlay |
 |---|---|---|
 | Token box (tokens, trays, box) | 1 | green |
+| Dice box | 2 | 1 red, 1 blue |
+| Mission card box | 1 | shield blue, swords red, rest white |
 | [Deployment marker, straight](../../measuring-gauges/#deployment-markers) | 6 | 3 red, 3 blue |
 | [Deployment marker, curved](../../measuring-gauges/#deployment-markers) | 2 | 1 red, 1 blue |
 | [Flat sticks 3/6/9/12"](../../measuring-gauges/#flat-sticks) | 2 sets | red set, blue set |
@@ -115,6 +133,16 @@ Each piece comes as a base + inlay STL pair and an Anycubic Slicer Next 3MF with
 - Base — [base](downloads/box_base_base.stl) · [inlay](downloads/box_base_inlay.stl) · [Anycubic 3MF](downloads/box_base_anycubic.3mf) · [plain 3MF](downloads/box_base.3mf)
 - Lid — [base](downloads/box_lid_base.stl) · [inlay](downloads/box_lid_inlay.stl) · [Anycubic 3MF](downloads/box_lid_anycubic.3mf) · [plain 3MF](downloads/box_lid.3mf)
 
+**Dice box:**
+
+- Base — [base](downloads/dice_box_base_base.stl) · [inlay](downloads/dice_box_base_inlay.stl) · [Anycubic 3MF](downloads/dice_box_base_anycubic.3mf)
+- Lid — [base](downloads/dice_box_lid_base.stl) · [inlay](downloads/dice_box_lid_inlay.stl) · [Anycubic 3MF](downloads/dice_box_lid_anycubic.3mf)
+
+**Mission card box** (the base has three inlay colours: white, blue shield, red swords):
+
+- Base — [base](downloads/card_box_base_base.stl) · [inlay](downloads/card_box_base_inlay.stl) · [shield](downloads/card_box_base_shield.stl) · [swords](downloads/card_box_base_swords.stl) · [Anycubic 3MF](downloads/card_box_base_anycubic.3mf)
+- Lid — [base](downloads/card_box_lid_base.stl) · [inlay](downloads/card_box_lid_inlay.stl) · [Anycubic 3MF](downloads/card_box_lid_anycubic.3mf)
+
 ## Rules
 
 - [Core rules, 11th edition (Wahapedia)](https://wahapedia.ru/wh40k11ed/the-rules/core-rules/)
@@ -124,6 +152,6 @@ Each piece comes as a base + inlay STL pair and an Anycubic Slicer Next 3MF with
 
 Icons from [Lucide](https://lucide.dev).
 
-**Scripts** (Blender, headless) for adjusting sizes or counts: [build_w40k_table_tokens.py]({{< script "army-tokens/build_w40k_table_tokens.py" >}}) · [build_spearhead_box.py]({{< script "spearhead-box/build_spearhead_box.py" >}}) (`-- --force w40k_table`) · [extract_icon_contours.py]({{< script "icon-trace/extract_icon_contours.py" >}})
+**Scripts** (Blender, headless) for adjusting sizes or counts: [build_w40k_table_tokens.py]({{< script "army-tokens/build_w40k_table_tokens.py" >}}) · [build_spearhead_box.py]({{< script "spearhead-box/build_spearhead_box.py" >}}) (`-- --force w40k_table`) · [build_dice_box.py]({{< script "dice-box/build_dice_box.py" >}}) · [build_card_box.py]({{< script "card-box/build_card_box.py" >}}) · [extract_icon_contours.py]({{< script "icon-trace/extract_icon_contours.py" >}})
 
-**Icon contours** (the scripts read them by relative path, so keep the folder layout from these URLs): [w40k_lc_chevrons-right_contours.json]({{< script "assets/icons/w40k_lc_chevrons-right_contours.json" >}}) · [w40k_lc_undo-2_contours.json]({{< script "assets/icons/w40k_lc_undo-2_contours.json" >}}) · [w40k_lc_half_contours.json]({{< script "assets/icons/w40k_lc_half_contours.json" >}}) · [w40k_lc_skull_contours.json]({{< script "assets/icons/w40k_lc_skull_contours.json" >}}) · [w40k_lc_anchor_contours.json]({{< script "assets/icons/w40k_lc_anchor_contours.json" >}}) · [w40k_lc_eye-off_contours.json]({{< script "assets/icons/w40k_lc_eye-off_contours.json" >}}) · [w40k_lc_sword_contours.json]({{< script "assets/icons/w40k_lc_sword_contours.json" >}}) · [w40k_lc_shield_contours.json]({{< script "assets/icons/w40k_lc_shield_contours.json" >}}) · [w40k_lc_lock_contours.json]({{< script "assets/icons/w40k_lc_lock_contours.json" >}}) · [w40k_lc_heart_contours.json]({{< script "assets/icons/w40k_lc_heart_contours.json" >}}) · [dice_roll_contours.json]({{< script "assets/icons/dice_roll_contours.json" >}}) · [logo_contours_v5.json]({{< script "card-stand/logo_contours_v5.json" >}})
+**Icon contours** (the scripts read them by relative path, so keep the folder layout from these URLs): [w40k_lc_chevrons-right_contours.json]({{< script "assets/icons/w40k_lc_chevrons-right_contours.json" >}}) · [w40k_lc_undo-2_contours.json]({{< script "assets/icons/w40k_lc_undo-2_contours.json" >}}) · [w40k_lc_half_contours.json]({{< script "assets/icons/w40k_lc_half_contours.json" >}}) · [w40k_lc_skull_contours.json]({{< script "assets/icons/w40k_lc_skull_contours.json" >}}) · [w40k_lc_anchor_contours.json]({{< script "assets/icons/w40k_lc_anchor_contours.json" >}}) · [w40k_lc_eye-off_contours.json]({{< script "assets/icons/w40k_lc_eye-off_contours.json" >}}) · [w40k_lc_sword_contours.json]({{< script "assets/icons/w40k_lc_sword_contours.json" >}}) · [w40k_lc_shield_contours.json]({{< script "assets/icons/w40k_lc_shield_contours.json" >}}) · [w40k_lc_lock_contours.json]({{< script "assets/icons/w40k_lc_lock_contours.json" >}}) · [w40k_lc_heart_contours.json]({{< script "assets/icons/w40k_lc_heart_contours.json" >}}) · [w40k_lc_swords_contours.json]({{< script "assets/icons/w40k_lc_swords_contours.json" >}}) · [w40k_lc_refresh-cw_contours.json]({{< script "assets/icons/w40k_lc_refresh-cw_contours.json" >}}) · [cards_contours.json]({{< script "assets/icons/cards_contours.json" >}}) · [dice_roll_contours.json]({{< script "assets/icons/dice_roll_contours.json" >}}) · [logo_contours_v5.json]({{< script "card-stand/logo_contours_v5.json" >}})
