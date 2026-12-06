@@ -169,6 +169,23 @@ FORCES = {
                                      for glade in ("ironbark", "oakenbrow", "gnarlroot", "winterleaf")],
                         "h": 26.0},
     },
+    # Warhammer 40,000 per-table kit - no cards, ../army-tokens/build_w40k_table_tokens.py. Row
+    # layout (see rows_layout), mirrored front to back: 3 square wells on the left wall (secured,
+    # operations x2), the wound trays on the right wall (single, double, single), 2 hex wells on
+    # each long wall (movement, shock, stance, control) with the loose-dice well between them.
+    "w40k_table": {
+        "base_color": (0.04, 0.04, 0.04, 1.0),    # black
+        "inlay_color": (0.92, 0.92, 0.92, 1.0),   # white
+        "layout": "rows",
+        "back_row": [],
+        "back_row_spread": False,
+        "side_left": [("square",)] * 3,
+        "side_right": [("tray", 18.0, 14.0), ("tray", 33.4, 24.0), ("tray", 18.0, 14.0)],
+        "hex_per_wall": 2,
+        "tray_body_d": 18.0,
+        "lid_center": {"mythos": True},   # the underside's logo, read from above
+        "lid_corners": None,
+    },
 }
 
 # ============================================================
@@ -231,6 +248,12 @@ RECT_WELL_CLEARANCE = 1.0
 RECT_WELL_LONG = RECT_TOKEN_W + 2.0 * RECT_WELL_CLEARANCE     # 58.0, along Y
 RECT_WELL_SHORT = RECT_TOKEN_H + 2.0 * RECT_WELL_CLEARANCE    # 32.0, along X
 RECT_NOTCH_W = 40.0    # through the left wall, along the well's long side
+
+# --- row layout (forces with "layout": "rows") ---
+SQUARE_TOKEN = 30.0    # ../army-tokens/build_w40k_table_tokens.py's SQUARE_SIZE - keep in sync
+SQUARE_WELL_CLEARANCE = 1.0
+SQUARE_WELL = SQUARE_TOKEN + 2.0 * SQUARE_WELL_CLEARANCE      # 32.0
+SQUARE_NOTCH_W = 20.0
 
 # --- lid ---
 LID_T = 3.0               # top slab thickness
@@ -450,6 +473,77 @@ def back_row_layout(force):
     return layout
 
 
+def _spread(sizes, lo, hi, what):
+    """Start positions of items of these sizes spread over [lo, hi] with equal gaps, the first
+    flush with lo and the last with hi."""
+    gap = (hi - lo - sum(sizes)) / (len(sizes) - 1) if len(sizes) > 1 else 0.0
+    assert gap >= DIV_T - 1e-9, f"{what}: {len(sizes)} items ({sum(sizes):.1f}mm) don't fit {hi - lo:.1f}mm"
+    starts, pos = [], lo if len(sizes) > 1 else (lo + hi - sizes[0]) / 2.0
+    for size in sizes:
+        starts.append(pos)
+        pos += size + gap
+    return starts
+
+
+def rows_layout(force):
+    """Well cutters for a "rows" force, no card slot, mirrored front to back:
+    - left wall: square token wells stacked front to back, notched through the left wall
+    - right wall: tray wells stacked front to back, flat end on the wall and tip pointing in,
+      notched through the right wall
+    - between them: hex wells flat side against the back and the front wall (force["hex_per_wall"]
+      on each), notched through their wall, and a loose-dice well in the middle."""
+    cutters = []
+    y_lo, y_hi = IY0, IY0 + INT_FOOT_D
+
+    left = force["side_left"]
+    assert all(item[0] == "square" for item in left), f"left side holds square wells only: {left}"
+    cx = IX0 + SQUARE_WELL / 2.0
+    for k, y in enumerate(_spread([SQUARE_WELL] * len(left), y_lo, y_hi, "left side")):
+        cy = y + SQUARE_WELL / 2.0
+        pocket = extrude_xy([(cx + px, cy + py) for px, py in rect_points(SQUARE_WELL, SQUARE_WELL)],
+                            FLOOR_T, DEEP_DEPTH + HOLE_OVERSHOOT, f"square_well_{k}_cut")
+        notch = extrude_xy(left_notch_points(cy, SQUARE_NOTCH_W, cx), FLOOR_T, DEEP_DEPTH, f"square_notch_{k}_cut")
+        cutters.append(union_onto(pocket, notch))
+
+    right_items = force["side_right"]
+    assert all(item[0] == "tray" for item in right_items), f"right side holds tray wells only: {right_items}"
+    tray_l, right = _tray_well_d(force), IX0 + INT_FOOT_W
+    widths = [item[1] + 2.0 * TRAY_WELL_CLEARANCE for item in right_items]
+    for k, (item, y, w) in enumerate(zip(right_items, _spread(widths, y_lo, y_hi, "right side"), widths)):
+        cy = y + w / 2.0
+        # (px, py) -> (py, px) turns the tip from -Y to -X - a reflection, so reversed for winding.
+        outline = offset_convex_polygon(_tray_outline(item[1], _tray_body_d(force)), TRAY_WELL_CLEARANCE)
+        pts = [(right - TRAY_WELL_CLEARANCE + py, cy + px) for px, py in reversed(outline)]
+        pocket = extrude_xy(pts, FLOOR_T, DEEP_DEPTH + HOLE_OVERSHOOT, f"tray_well_{k}_cut")
+        notch = extrude_xy(right_notch_points(cy, item[2], right - tray_l / 2.0), FLOOR_T, DEEP_DEPTH,
+                           f"tray_notch_{k}_cut")
+        cutters.append(union_onto(pocket, notch))
+
+    # Middle span. Hexes turned a quarter: flat side on the wall, HEX_WELL_FLAT_TO_FLAT deep,
+    # HEX_WELL_POINT_TO_POINT wide.
+    x_lo, x_hi = IX0 + SQUARE_WELL + DIV_T, right - tray_l - DIV_T
+    hex_w, hex_d = HEX_WELL_POINT_TO_POINT, HEX_WELL_FLAT_TO_FLAT
+    hex_outline = [(-y, x) for x, y in hex_points(HEX_WELL_FLAT_TO_FLAT)]
+    n = force["hex_per_wall"]
+    for k, x in enumerate(_spread([hex_w] * n, x_lo, x_hi, "hex row")):
+        cx = x + hex_w / 2.0
+        for wall, cy, notch_pts in (("back", BACK_WALL_Y - hex_d / 2.0, back_notch_points),
+                                    ("front", IY0 + hex_d / 2.0, front_notch_points)):
+            pocket = extrude_xy([(cx + px, cy + py) for px, py in hex_outline],
+                                FLOOR_T, DEEP_DEPTH + HOLE_OVERSHOOT, f"hex_well_{wall}_{k}_cut")
+            notch = extrude_xy(notch_pts(cx, HEX_NOTCH_W, cy), FLOOR_T, DEEP_DEPTH, f"hex_notch_{wall}_{k}_cut")
+            cutters.append(union_onto(pocket, notch))
+
+    # No lift notch - loose dice would roll out through it; they tip out instead.
+    dice_y0, dice_y1 = IY0 + hex_d + DIV_T, BACK_WALL_Y - hex_d - DIV_T
+    dice_w, dice_d = x_hi - x_lo, dice_y1 - dice_y0
+    assert dice_w >= DIE_SIZE + 4.0 and dice_d >= DIE_SIZE + 4.0, f"dice well only {dice_w:.1f} x {dice_d:.1f}mm"
+    print(f"rows layout: dice well {dice_w:.1f} x {dice_d:.1f}mm")
+    cutters.append(extrude_xy([(x_lo, dice_y0), (x_hi, dice_y0), (x_hi, dice_y1), (x_lo, dice_y1)],
+                              FLOOR_T, DEEP_DEPTH + HOLE_OVERSHOOT, "dice_well_cut"))
+    return cutters
+
+
 # ============================================================
 # GENERIC HELPERS
 # ============================================================
@@ -628,6 +722,13 @@ def back_notch_points(center_x, width, well_center_y):
     hw = width / 2.0
     return [(center_x - hw, well_center_y), (center_x + hw, well_center_y),
             (center_x + hw, EXT_D + HOLE_OVERSHOOT), (center_x - hw, EXT_D + HOLE_OVERSHOOT)]
+
+
+def right_notch_points(center_y, width, well_center_x):
+    """Same idea, breaching the RIGHT wall (x=EXT_W)."""
+    hw = width / 2.0
+    return [(well_center_x, center_y - hw), (EXT_W + HOLE_OVERSHOOT, center_y - hw),
+            (EXT_W + HOLE_OVERSHOOT, center_y + hw), (well_center_x, center_y + hw)]
 
 
 def load_contours(path):
@@ -945,10 +1046,11 @@ def build_wordmark_xy(text, width, center_x, z0, thickness, name):
     return obj, (max(ys) - min(ys)) * scale
 
 
-def build_mythos_logo(center_x, center_y, z0, thickness, name):
-    """Icon above the MYTHOS wordmark, both MYTHOS_LOGO_W wide, for the base's underside: mirrored
-    (y-flip + reverse_faces, not recalc_face_normals - that can invert one shell of a multi-shell
-    mesh) so it reads correctly with the box turned over its front edge."""
+def build_mythos_logo(center_x, center_y, z0, thickness, name, mirror=True):
+    """Icon above the MYTHOS wordmark, both MYTHOS_LOGO_W wide. For the base's underside it's
+    mirrored (y-flip + reverse_faces, not recalc_face_normals - that can invert one shell of a
+    multi-shell mesh) so it reads correctly with the box turned over its front edge; mirror=False
+    for a face read from above (a lid top)."""
     icon_h = MYTHOS_LOGO_W * MYTHOS_ASPECT
     gap = MYTHOS_GAP_FRAC * icon_h
     text, text_h = build_wordmark_xy(MYTHOS_TEXT, MYTHOS_LOGO_W, center_x, z0, thickness, f"{name}_text")
@@ -960,6 +1062,8 @@ def build_mythos_logo(center_x, center_y, z0, thickness, name):
     icon = build_icon_solid_xy(contours, MYTHOS_LOGO_W, icon_h, center_x, center_y + total_h / 2.0 - icon_h / 2.0,
                                z0, thickness, f"{name}_icon")
     logo = join_objects([icon, text], name)
+    if not mirror:
+        return logo
 
     bm = bmesh.new()
     bm.from_mesh(logo.data)
@@ -987,14 +1091,16 @@ def build_base(force):
 
     # 1) Wells - each notched well is UNIONED with its own notch first (they overlap by design),
     # then the per-well solids (which don't overlap each other) are joined for one combined cut.
-    cutters = []
+    rows = force.get("layout") == "rows"
+    cutters = rows_layout(force) if rows else []
     ccx, ccy = CARD_SLOT_CENTER
-    card_pts = [(ccx + x, ccy + y) for x, y in rect_points(SLOT_CARD_W, SLOT_CARD_D)]
-    card_pocket = extrude_xy(card_pts, FLOOR_T, DEEP_DEPTH + HOLE_OVERSHOOT, "card_slot_cut")
-    card_notch = extrude_xy(front_notch_points(ccx, CARD_NOTCH_W, ccy), FLOOR_T, DEEP_DEPTH, "card_notch_cut")
-    cutters.append(union_onto(card_pocket, card_notch))
+    if not rows:
+        card_pts = [(ccx + x, ccy + y) for x, y in rect_points(SLOT_CARD_W, SLOT_CARD_D)]
+        card_pocket = extrude_xy(card_pts, FLOOR_T, DEEP_DEPTH + HOLE_OVERSHOOT, "card_slot_cut")
+        card_notch = extrude_xy(front_notch_points(ccx, CARD_NOTCH_W, ccy), FLOOR_T, DEEP_DEPTH, "card_notch_cut")
+        cutters.append(union_onto(card_pocket, card_notch))
 
-    for pts, cx, cy, notch_w in left_column_wells(force):
+    for pts, cx, cy, notch_w in ([] if rows else left_column_wells(force)):
         pocket = extrude_xy(pts, FLOOR_T, DEEP_DEPTH + HOLE_OVERSHOOT, "token_well_cut")
         notch = extrude_xy(left_notch_points(cy, notch_w, cx), FLOOR_T, DEEP_DEPTH, "token_notch_cut")
         cutters.append(union_onto(pocket, notch))
@@ -1100,19 +1206,20 @@ def build_base(force):
 
     # 2) Card slot floor icons + underside logo - decorative class, own sequential cut after the
     # structural wells. Floor icon cutters poke up out of the floor into the (already empty) slot.
-    cards, cards_aspect = load_contours(CARDS_CONTOURS_PATH)
-    die, die_aspect = load_contours(DIE_FIVE_CONTOURS_PATH)
-    cards_x = ccx - FLOOR_ICON_GAP / 2.0 - CARDS_ICON_W / 2.0
-    die_x = ccx + FLOOR_ICON_GAP / 2.0 + DIE_ICON_W / 2.0
-    for contours, w, aspect, x, tag in ((cards, CARDS_ICON_W, cards_aspect, cards_x, "cards"),
-                                         (die, DIE_ICON_W, die_aspect, die_x, "die")):
-        inserts.append(build_icon_solid_xy(contours, w, w * aspect, x, ccy,
-                                           FLOOR_T - INSERT_DEPTH, INSERT_DEPTH, f"floor_{tag}_ins"))
-        icon_cutters.append(build_icon_solid_xy(contours, w, w * aspect, x, ccy,
-                                                FLOOR_T - INSERT_DEPTH, INSERT_DEPTH + HOLE_OVERSHOOT,
-                                                f"floor_{tag}_cut"))
-    assert max(CARDS_ICON_W * cards_aspect, DIE_ICON_W * die_aspect) < SLOT_CARD_D - 10.0, \
-        "floor icons too tall for the card slot"
+    if not rows:
+        cards, cards_aspect = load_contours(CARDS_CONTOURS_PATH)
+        die, die_aspect = load_contours(DIE_FIVE_CONTOURS_PATH)
+        cards_x = ccx - FLOOR_ICON_GAP / 2.0 - CARDS_ICON_W / 2.0
+        die_x = ccx + FLOOR_ICON_GAP / 2.0 + DIE_ICON_W / 2.0
+        for contours, w, aspect, x, tag in ((cards, CARDS_ICON_W, cards_aspect, cards_x, "cards"),
+                                             (die, DIE_ICON_W, die_aspect, die_x, "die")):
+            inserts.append(build_icon_solid_xy(contours, w, w * aspect, x, ccy,
+                                               FLOOR_T - INSERT_DEPTH, INSERT_DEPTH, f"floor_{tag}_ins"))
+            icon_cutters.append(build_icon_solid_xy(contours, w, w * aspect, x, ccy,
+                                                    FLOOR_T - INSERT_DEPTH, INSERT_DEPTH + HOLE_OVERSHOOT,
+                                                    f"floor_{tag}_cut"))
+        assert max(CARDS_ICON_W * cards_aspect, DIE_ICON_W * die_aspect) < SLOT_CARD_D - 10.0, \
+            "floor icons too tall for the card slot"
 
     # Mythos logo on the underside, flush with the bed face - well clear of the floor icons'
     # pockets in Z, so it joins the same cut. Its cutter pokes down out of the bed face.
@@ -1156,6 +1263,8 @@ def build_lid(force):
     # decorative class, one combined cut (separate zones: 3mm slab, 0.6mm pockets from opposite
     # faces, corner icons well clear of the center one).
     center = force["lid_center"]
+    if center.get("mythos"):
+        return build_mythos_lid(force, shell, cx, cy, cavity_w)
     icon, icon_aspect = load_contours(center["contours"])
     icon_w = center["w"]
     icon_h = icon_w * icon_aspect
@@ -1215,6 +1324,31 @@ def build_lid(force):
     vol = mesh_volume(shell)
     assert 0.0 < vol < prev_vol, f"lid: icon pockets corrupted the shell ({prev_vol:.1f} -> {vol:.1f}mm3)"
 
+    apply_bevel(shell, BEVEL_W)
+    return shell, join_objects(inserts, "lid_inlay")
+
+
+def build_mythos_lid(force, shell, cx, cy, cavity_w):
+    """Lid with the Mythos logo (icon above wordmark, as on the base's underside) on top, read from
+    above, and the dice_roll icon inside - no corner icons. One combined decorative cut."""
+    assert not force["lid_corners"], "the Mythos lid carries no corner icons"
+    assert DICE_ROLL_W < cavity_w - 10.0, "dice_roll icon too wide for the lid"
+    dice, dice_aspect = load_contours(DICE_ROLL_CONTOURS_PATH)
+    inserts = [
+        build_mythos_logo(cx, cy, LID_Z1 - INSERT_DEPTH, INSERT_DEPTH, "lid_logo_ins", mirror=False),
+        build_icon_solid_xy(dice, DICE_ROLL_W, DICE_ROLL_W * dice_aspect, cx, cy,
+                            BASE_EXT_H, INSERT_DEPTH, "lid_dice_ins", mirror_y=True),
+    ]
+    cutters = [
+        build_mythos_logo(cx, cy, LID_Z1 - INSERT_DEPTH, INSERT_DEPTH + HOLE_OVERSHOOT, "lid_logo_cut", mirror=False),
+        build_icon_solid_xy(dice, DICE_ROLL_W, DICE_ROLL_W * dice_aspect, cx, cy,
+                            BASE_EXT_H - HOLE_OVERSHOOT, INSERT_DEPTH + HOLE_OVERSHOOT, "lid_dice_cut",
+                            mirror_y=True),
+    ]
+    prev_vol = mesh_volume(shell)
+    apply_boolean(shell, join_objects(cutters, "lid_icon_cutters"), 'DIFFERENCE')
+    vol = mesh_volume(shell)
+    assert 0.0 < vol < prev_vol, f"lid: icon pockets corrupted the shell ({prev_vol:.1f} -> {vol:.1f}mm3)"
     apply_bevel(shell, BEVEL_W)
     return shell, join_objects(inserts, "lid_inlay")
 
