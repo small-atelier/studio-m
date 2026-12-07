@@ -1,16 +1,14 @@
 """
 Dice box - 36 x 12mm d6 (one full pack) in a flat 4 x 9 grid.
 
-One open tray, the dice packed edge to edge. The lip stands only 6mm off the
-floor, half a die, so a row of four can be pinched out by its two end dice.
-Four L-shaped corner posts rise just above the dice tops; the lid rests on
-them, its full-height skirt reaching down to the table like the token box lid. Dice icon inlaid on the lid top (tells you which way up), Mythos logo on
-the underside, mirrored so it reads with the box turned over.
+One open tray with room to spare around the dice. The lip stands only 6mm off
+the floor, half a die, so a row of four can be pinched out by its two end dice.
+The lid's full-height skirt stands on the table like the token box lid, its top
+just clear of the dice. Dice icon inlaid on the lid top (tells you which way
+up), Mythos logo on the underside, mirrored so it reads with the box turned
+over.
 
-Base: one solid box, two cuts - the tray, full height, then the wall sections
-between the corner posts above the lip. Each gap cutter reaches into the
-already-empty tray, so no cutter face lies on an existing face (see
-feedback_blender_boolean_fragility).
+Base: one solid box, one cut for the tray.
 
 Helpers are adapted from ../spearhead-box/build_spearhead_box.py (Z-up, XY
 footprint) and the project-3mf export from
@@ -50,24 +48,23 @@ INLAY_EXTRUDER_SLOT = 2
 # Dimensions (mm)
 # ------------------------------------------------------------
 DIE = 12.0
-PLAY = 1.0                             # total, per axis - 12mm dice vary by a few tenths
+PLAY = 11.0                            # total, per axis - room to get fingers round a row
 COLS, ROWS = 4, 9                      # 4 across: pinch a row of four
 WALL = 2.0
 FLOOR = 1.5
 LIP_H = 6.0                            # outer lip above the floor: half a die
-POST_LEG = 10.0
-POST_ABOVE_DICE = 0.5
+LID_ABOVE_DICE = 0.5
 
 IN_W = COLS * DIE + PLAY
 IN_D = ROWS * DIE + PLAY
 EXT_W = IN_W + 2.0 * WALL
 EXT_D = IN_D + 2.0 * WALL
 LIP_Z = FLOOR + LIP_H
-POST_Z = FLOOR + DIE + POST_ABOVE_DICE
+LID_INSIDE_H = FLOOR + DIE + LID_ABOVE_DICE   # table to the underside of the lid top
 
 LID_CLEARANCE = 0.3                    # per side, rim to box
 LID_RIM_T = 1.6
-LID_RIM_D = POST_Z                     # full-height skirt: reaches the table, like the token box lid
+LID_RIM_D = LID_INSIDE_H               # full-height skirt: stands on the table, like the token box lid
 LID_T = 2.0                            # top plate
 LID_W = EXT_W + 2.0 * (LID_CLEARANCE + LID_RIM_T)
 LID_D = EXT_D + 2.0 * (LID_CLEARANCE + LID_RIM_T)
@@ -415,30 +412,15 @@ def die_centers():
             yield ((c - (COLS - 1) / 2.0) * DIE, (r - (ROWS - 1) / 2.0) * DIE)
 
 
-def wall_gap_cutters():
-    """The four wall sections between the corner posts, above the lip. Each cutter
-    reaches into the (already empty) inside and past the outside, so its only
-    faces on material are the post ends."""
-    hx, hy, o = EXT_W / 2.0, EXT_D / 2.0, CUT_OVERSHOOT
-    h = POST_Z - LIP_Z + o
-    zc = LIP_Z + h / 2.0
-    gap_x, gap_y = EXT_W - 2.0 * POST_LEG, EXT_D - 2.0 * POST_LEG
-    t = WALL + 2.0 * o
-    return [build_box(t, gap_y, h, (sx * (hx - WALL / 2.0), 0.0, zc), f"gap_long_{sx}") for sx in (-1, 1)] + \
-           [build_box(gap_x, t, h, (0.0, sy * (hy - WALL / 2.0), zc), f"gap_short_{sy}") for sy in (-1, 1)]
-
-
 def build_base():
-    shell = build_box(EXT_W, EXT_D, POST_Z, (0.0, 0.0, POST_Z / 2.0), "base_shell")
+    shell = build_box(EXT_W, EXT_D, LIP_Z, (0.0, 0.0, LIP_Z / 2.0), "base_shell")
     apply_bevel(shell, BEVEL_W)
 
-    tray_h = POST_Z - FLOOR + CUT_OVERSHOOT
+    tray_h = LIP_H + CUT_OVERSHOOT
     tray = build_box(IN_W, IN_D, tray_h, (0.0, 0.0, FLOOR + tray_h / 2.0), "tray")
     apply_boolean(shell, tray, 'DIFFERENCE')
-    apply_boolean(shell, join_objects(wall_gap_cutters(), "wall_gaps"), 'DIFFERENCE')
 
-    posts = 4 * WALL * (2.0 * POST_LEG - WALL) * (POST_Z - LIP_Z)
-    expect = EXT_W * EXT_D * LIP_Z - IN_W * IN_D * LIP_H + posts
+    expect = EXT_W * EXT_D * LIP_Z - IN_W * IN_D * LIP_H
     check("dice_box_base", shell, expect)
 
     # Mythos logo on the underside, against the bed
@@ -492,7 +474,7 @@ def export_two_color(name, base, inlay):
 
 def main():
     os.makedirs(RENDER_DIR, exist_ok=True)
-    print(f"dice box: inside {IN_W:.1f} x {IN_D:.1f}, outside {EXT_W:.1f} x {EXT_D:.1f} x {POST_Z:.1f}mm; "
+    print(f"dice box: inside {IN_W:.1f} x {IN_D:.1f}, outside {EXT_W:.1f} x {EXT_D:.1f} x {LIP_Z:.1f}mm; "
           f"lid {LID_W:.1f} x {LID_D:.1f} x {LID_RIM_D + LID_T:.1f}mm")
 
     clear_scene()
