@@ -83,6 +83,14 @@ BASE_COLOR = (0.04, 0.04, 0.04, 1.0)   # black - preview only, filaments are pic
 INLAY_COLOR = (0.92, 0.92, 0.92, 1.0)  # white
 BASE_EXTRUDER_SLOT = 1
 INLAY_EXTRUDER_SLOT = 2
+# Side-coded tokens (control, secured, operation markers) get one inlay per face: front
+# (attacker) red, back (defender) blue, each in its own slot. Each face's inlay sits in its own
+# layers, so a print still only swaps between black and one colour per layer.
+ATTACKER_COLOR = (0.75, 0.12, 0.12, 1.0)
+DEFENDER_COLOR = (0.12, 0.30, 0.80, 1.0)
+FRONT_EXTRUDER_SLOT = 2
+BACK_EXTRUDER_SLOT = 3
+SIDE_CODED = {"control", "secured"}       # plus every operation marker
 RENDER_RESOLUTION = (1200, 1200)
 
 PLATE_T = 3.0               # token thickness - a 7-stack fills the box's 22mm wells
@@ -847,9 +855,21 @@ def add_icon(inserts, cutters, icon_name, max_side, center_z, mirror, tag, usabl
     return h
 
 
+def split_inserts_by_face(inserts, name):
+    """(front, back) inlay objects: each insert sits wholly on one face, front at y=0, back at
+    y=PLATE_T, so its mean y says which."""
+    front, back = [], []
+    for obj in inserts:
+        ys = [v.co.y for v in obj.data.vertices]
+        (front if sum(ys) / len(ys) < PLATE_T / 2.0 else back).append(obj)
+    assert front and back, f"{name}: expected inserts on both faces"
+    return join_objects(front, f"{name}_inlay_front"), join_objects(back, f"{name}_inlay_back")
+
+
 def finish_two_sided(shell, inserts, cutters, shrink_fn, name):
     """Border ring on both faces, border cut first as its own difference, then the one combined
-    content cut (build_hashut_tokens.py's order)."""
+    content cut (build_hashut_tokens.py's order). Side-coded tokens return the inlay split by
+    face as a (front, back) pair."""
     border_cutters = []
     for mirror, tag in ((False, "front"), (True, "back")):
         inserts.append(build_border_solid(shrink_fn, mirror, f"{name}_border_{tag}_ins", poke=0.0))
@@ -858,6 +878,10 @@ def finish_two_sided(shell, inserts, cutters, shrink_fn, name):
     apply_boolean(shell, join_objects(border_cutters, f"{name}_border_cutters"), 'DIFFERENCE')
     vol = mesh_volume(shell)
     assert 0.0 < vol < prev_vol, f"{name}: border cut corrupted the shell ({prev_vol:.1f} -> {vol:.1f}mm3)"
+    if name in SIDE_CODED or name.startswith("op"):
+        front_back = split_inserts_by_face(inserts, name)
+        shell, _ = carve_and_collect_inlay(shell, [front_back[0]], cutters, name)
+        return shell, front_back
     return carve_and_collect_inlay(shell, inserts, cutters, name)
 
 
@@ -1006,26 +1030,33 @@ def reorient_for_print(obj, thickness):
 
 
 def export_piece(name, base, inlay, thickness, render_back):
-    base_vol, base_nm = mesh_volume(base), nonmanifold_fraction(base)
-    inlay_vol, inlay_nm = mesh_volume(inlay), nonmanifold_fraction(inlay)
-    print(f"{name}: base volume={base_vol:.1f}mm3 (non-manifold {base_nm:.4f})  "
-          f"inlay volume={inlay_vol:.1f}mm3 (non-manifold {inlay_nm:.4f})")
-    assert base_vol > 0.0 and inlay_vol > 0.0, f"{name}: a boolean emptied a part"
+    """`inlay` is one object, or a (front, back) pair for a side-coded token."""
+    if isinstance(inlay, tuple):
+        parts = [(base, "base", BASE_EXTRUDER_SLOT, BASE_COLOR, "base_black"),
+                 (inlay[0], "inlay_front", FRONT_EXTRUDER_SLOT, ATTACKER_COLOR, "inlay_red"),
+                 (inlay[1], "inlay_back", BACK_EXTRUDER_SLOT, DEFENDER_COLOR, "inlay_blue")]
+    else:
+        parts = [(base, "base", BASE_EXTRUDER_SLOT, BASE_COLOR, "base_black"),
+                 (inlay, "inlay", INLAY_EXTRUDER_SLOT, INLAY_COLOR, "inlay_white")]
+    for obj, part, _, _, _ in parts:
+        vol, nm = mesh_volume(obj), nonmanifold_fraction(obj)
+        print(f"{name}_{part}: volume={vol:.1f}mm3 (non-manifold {nm:.4f})")
+        assert vol > 0.0, f"{name}: a boolean emptied {part}"
 
-    apply_color(base, "base_black", BASE_COLOR)
-    apply_color(inlay, "inlay_white", INLAY_COLOR)
+    for obj, _, _, rgba, mat in parts:
+        apply_color(obj, mat, rgba)
     if RENDER_IMAGES:
         render_face(f"{name}_front", from_back=False)
         if render_back:
             render_face(f"{name}_back", from_back=True)
 
-    reorient_for_print(base, thickness)
-    reorient_for_print(inlay, thickness)
+    for obj, _, _, _, _ in parts:
+        reorient_for_print(obj, thickness)
     if EXPORT_STL:
-        export_stl(base, f"{name}_base.stl")
-        export_stl(inlay, f"{name}_inlay.stl")
+        for obj, part, _, _, _ in parts:
+            export_stl(obj, f"{name}_{part}.stl")
     if EXPORT_3MF:
-        export_project_3mf([(base, "base", BASE_EXTRUDER_SLOT), (inlay, "inlay", INLAY_EXTRUDER_SLOT)],
+        export_project_3mf([(obj, part, slot) for obj, part, slot, _, _ in parts],
                            os.path.join(EXPORT_DIR, f"{name}_anycubic.3mf"))
 
 

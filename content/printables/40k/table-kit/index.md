@@ -91,7 +91,11 @@ What goes on each table. Black base throughout; defender blue, attacker red.
 
 | Piece | Per table | Inlay |
 |---|---|---|
-| Token box (tokens, trays, box) | 1 | green |
+| Token box (box) | 1 | white |
+| Control, secured, operation markers | full set | red front, blue back |
+| Movement, shock, stance tokens | 6 each | 3 red, 3 blue |
+| Single trays | 6 | 3 red, 3 blue |
+| Double trays | 3 | white |
 | Dice box | 2 | 1 red, 1 blue |
 | Mission card box | 1 | shield blue, swords red, rest white |
 | [Deployment marker, straight](../../measuring-gauges/#deployment-markers) | 6 | 3 red, 3 blue |
@@ -105,23 +109,23 @@ What goes on each table. Black base throughout; defender blue, attacker red.
 
 ## Downloads
 
-Each piece comes as a base + inlay STL pair and an Anycubic Slicer Next 3MF with both colours assigned (black base, white inlay); the box parts also have a plain 3MF. Swap the filaments in the slicer for other colours.
+Each piece comes as a base + inlay STL pair and an Anycubic Slicer Next 3MF with the colours assigned (black base, white inlay); the box parts also have a plain 3MF. Control, secured and the operation markers have one inlay per face: attacker red on the front (slot 2), defender blue on the back (slot 3). Swap the filaments in the slicer for other colours.
 
 **Hex tokens** (×6 each):
 
 - Movement — [base](downloads/movement_base.stl) · [inlay](downloads/movement_inlay.stl) · [Anycubic 3MF](downloads/movement_anycubic.3mf)
 - Shock — [base](downloads/shock_base.stl) · [inlay](downloads/shock_inlay.stl) · [Anycubic 3MF](downloads/shock_anycubic.3mf)
 - Stance — [base](downloads/stance_base.stl) · [inlay](downloads/stance_inlay.stl) · [Anycubic 3MF](downloads/stance_anycubic.3mf)
-- Control — [base](downloads/control_base.stl) · [inlay](downloads/control_inlay.stl) · [Anycubic 3MF](downloads/control_anycubic.3mf)
+- Control — [base](downloads/control_base.stl) · [front inlay](downloads/control_inlay_front.stl) · [back inlay](downloads/control_inlay_back.stl) · [Anycubic 3MF](downloads/control_anycubic.3mf)
 
 **Square tokens:**
 
-- Secured (×4) — [base](downloads/secured_base.stl) · [inlay](downloads/secured_inlay.stl) · [Anycubic 3MF](downloads/secured_anycubic.3mf)
-- Operation 1 (×2) — [base](downloads/operation_1_base.stl) · [inlay](downloads/operation_1_inlay.stl) · [Anycubic 3MF](downloads/operation_1_anycubic.3mf)
-- Operation 2 (×2) — [base](downloads/operation_2_base.stl) · [inlay](downloads/operation_2_inlay.stl) · [Anycubic 3MF](downloads/operation_2_anycubic.3mf)
-- Operation 3 (×2) — [base](downloads/operation_3_base.stl) · [inlay](downloads/operation_3_inlay.stl) · [Anycubic 3MF](downloads/operation_3_anycubic.3mf)
-- Operation 4 (×2) — [base](downloads/operation_4_base.stl) · [inlay](downloads/operation_4_inlay.stl) · [Anycubic 3MF](downloads/operation_4_anycubic.3mf)
-- Operation 5 (×2) — [base](downloads/operation_5_base.stl) · [inlay](downloads/operation_5_inlay.stl) · [Anycubic 3MF](downloads/operation_5_anycubic.3mf)
+- Secured (×4) — [base](downloads/secured_base.stl) · [front inlay](downloads/secured_inlay_front.stl) · [back inlay](downloads/secured_inlay_back.stl) · [Anycubic 3MF](downloads/secured_anycubic.3mf)
+- Operation 1 (×2) — [base](downloads/operation_1_base.stl) · [front inlay](downloads/operation_1_inlay_front.stl) · [back inlay](downloads/operation_1_inlay_back.stl) · [Anycubic 3MF](downloads/operation_1_anycubic.3mf)
+- Operation 2 (×2) — [base](downloads/operation_2_base.stl) · [front inlay](downloads/operation_2_inlay_front.stl) · [back inlay](downloads/operation_2_inlay_back.stl) · [Anycubic 3MF](downloads/operation_2_anycubic.3mf)
+- Operation 3 (×2) — [base](downloads/operation_3_base.stl) · [front inlay](downloads/operation_3_inlay_front.stl) · [back inlay](downloads/operation_3_inlay_back.stl) · [Anycubic 3MF](downloads/operation_3_anycubic.3mf)
+- Operation 4 (×2) — [base](downloads/operation_4_base.stl) · [front inlay](downloads/operation_4_inlay_front.stl) · [back inlay](downloads/operation_4_inlay_back.stl) · [Anycubic 3MF](downloads/operation_4_anycubic.3mf)
+- Operation 5 (×2) — [base](downloads/operation_5_base.stl) · [front inlay](downloads/operation_5_inlay_front.stl) · [back inlay](downloads/operation_5_inlay_back.stl) · [Anycubic 3MF](downloads/operation_5_anycubic.3mf)
 
 **Trays:**
 
