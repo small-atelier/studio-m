@@ -10,8 +10,8 @@ Each well floor carries its own icon: shield (defender), two circling arrows
 swords can print blue and red. Mythos logo on the underside, mirrored so it reads with
 the box turned over.
 
-Card thickness is a GUESS until measured - CARD_T below; everything else
-follows from the card size and STACK_COUNT.
+Well depth is set from a test print with the real cards (WELL_DEPTH); the
+footprint follows from the card size.
 
 Helpers are copied from ../dice-box/build_dice_box.py.
 
@@ -68,7 +68,7 @@ WALL = 2.0
 FLOOR = 2.0
 WELL_W = CARD_W + 2.0 * WELL_CLEARANCE
 WELL_D = CARD_H + 2.0 * WELL_CLEARANCE
-WELL_DEPTH = STACK_COUNT * CARD_T + HEADROOM
+WELL_DEPTH = 11.0           # from the test print: the full stack plus headroom
 EXT_W = STACKS * WELL_W + (STACKS + 1) * WALL
 EXT_D = WELL_D + 2.0 * WALL
 EXT_H = FLOOR + WELL_DEPTH
