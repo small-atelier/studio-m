@@ -32,7 +32,7 @@ Every token is double-sided, with an icon on each face.
 
 | Token | Front | Back | Print | Use |
 |---|---|---|---|---|
-| Secured | Padlock | Padlock | ×4 | Stacked on a control token: the objective stays with that player with no models in range, until the opponent takes it. |
+| Secured | Padlock | Padlock | ×6 | Stacked on a control token: the objective stays with that player with no models in range, until the opponent takes it. |
 | Operation 1-5 | Sword + number | Shield + number | ×2 of each | The mission deck's operation markers. Each player places theirs with their own side up; the mission card says what a marker means. The number names it: "I'm removing your 3". |
 
 Ten in total, five for each player.
@@ -53,7 +53,7 @@ The box is 165.5×131.2×24.5mm and holds the whole kit plus loose dice.
 | Well | Holds |
 |---|---|
 | Back and front wall, 2 hex wells each | Movement, Shock, Stance, Control (6 each) |
-| Left wall, 3 square wells | Secured (4), Operations 1-5 per player (5 + 5) |
+| Left wall, 3 square wells | Secured (6), Operations 1-5 per player (5 + 5) |
 | Right wall, 3 tray wells | Single (3), double (3), single (3) |
 | Center, dice well | Loose dice |
 
@@ -87,15 +87,15 @@ The mission deck's cards (70 × 122mm, unsleeved) in three wells, laid out the w
 
 ## Full table set
 
-What goes on each table. Black base throughout; defender blue, attacker red.
+What goes on each table. Black base throughout except the wound trays (white); defender blue, attacker red.
 
 | Piece | Per table | Inlay |
 |---|---|---|
 | Token box (box) | 1 | white |
 | Control, secured, operation markers | full set | red front, blue back |
 | Movement, shock, stance tokens | 6 each | 3 red, 3 blue |
-| Single trays | 6 | 3 red, 3 blue |
-| Double trays | 3 | white |
+| Single trays | 6 | white base, red heart |
+| Double trays | 3 | white base, red heart |
 | Dice box | 2 | 1 red, 1 blue |
 | Mission card box | 1 | shield blue, swords red, rest white |
 | [Deployment marker, straight](../../measuring-gauges/#deployment-markers) | 6 | 3 red, 3 blue |
@@ -120,7 +120,7 @@ Each piece comes as a base + inlay STL pair and an Anycubic Slicer Next 3MF with
 
 **Square tokens:**
 
-- Secured (×4) — [base](downloads/secured_base.stl) · [front inlay](downloads/secured_inlay_front.stl) · [back inlay](downloads/secured_inlay_back.stl) · [Anycubic 3MF](downloads/secured_anycubic.3mf)
+- Secured (×6) — [base](downloads/secured_base.stl) · [front inlay](downloads/secured_inlay_front.stl) · [back inlay](downloads/secured_inlay_back.stl) · [Anycubic 3MF](downloads/secured_anycubic.3mf)
 - Operation 1 (×2) — [base](downloads/operation_1_base.stl) · [front inlay](downloads/operation_1_inlay_front.stl) · [back inlay](downloads/operation_1_inlay_back.stl) · [Anycubic 3MF](downloads/operation_1_anycubic.3mf)
 - Operation 2 (×2) — [base](downloads/operation_2_base.stl) · [front inlay](downloads/operation_2_inlay_front.stl) · [back inlay](downloads/operation_2_inlay_back.stl) · [Anycubic 3MF](downloads/operation_2_anycubic.3mf)
 - Operation 3 (×2) — [base](downloads/operation_3_base.stl) · [front inlay](downloads/operation_3_inlay_front.stl) · [back inlay](downloads/operation_3_inlay_back.stl) · [Anycubic 3MF](downloads/operation_3_anycubic.3mf)
