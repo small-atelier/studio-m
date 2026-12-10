@@ -2043,14 +2043,17 @@ def build_deployment_markers():
 # Tip on the enemy model's base, the head's convex edge is exactly 8" from
 # the tip: set up beyond that edge. The shaft tapers to the measuring point
 # and flares into the head (no sharp inside corner at the T joint). Top
-# face: "8" in the head, the Mythos icon on the shaft.
+# face: the Mythos icon in the head, "8" on the shaft, and inch ticks 1-7
+# measured from the tip (the head edge is the 8th).
 
 DEEP_STRIKE_IN = 8
 DS_HEAD_CHORD = 4 * 25.4     # outer-edge chord
 DS_HEAD_D = 16.0             # head depth, radially
 DS_TAPER_L = 40.0            # point -> full shaft width
 DS_FLARE = 6.0               # shaft-to-head 45 deg flare, each side
-DS_ICON_Z = 120.0            # icon centre, mm from the tip
+DS_NUM_IN = 4.5              # "8" centred between the 4" and 5" ticks
+DS_ICON_H = 11.0             # Mythos icon in the head
+DS_TICK_MARGIN = 1.0         # tick clear of the tapered edge, each side
 
 
 def _deep_strike_shell(r):
@@ -2084,21 +2087,33 @@ def build_deep_strike():
 
     inserts, cutters = [], []
     top = ((FLAT_RAISE, inserts), (POCKET_POKE, cutters))
+
+    for n in range(1, DEEP_STRIKE_IN):
+        z = tip_z + n * 25.4
+        tick_w = min(FLAT_STICK_W, FLAT_STICK_W * z / DS_TAPER_L) - 2.0 * DS_TICK_MARGIN
+        for poke, bucket in top:
+            offset, thickness = face_span(False, INSERT_DEPTH, poke)
+            pts = rect_points(tick_w, FLAT_TICK_THICK, x=0.0, z=z)
+            bucket.append(_extrude_profile(pts, offset, thickness, f"ds_tick_{n}in"))
+
     label = str(DEEP_STRIKE_IN)
     probe = _build_flat_text_mesh(label, 10.0, INSERT_DEPTH)
     probe_h = max(v.co.y for v in probe.data.vertices) - min(v.co.y for v in probe.data.vertices)
     bpy.data.objects.remove(probe, do_unlink=True)
     num_size = 10.0 * FLAT_NUM_H / probe_h
-    head_mid = r - DS_HEAD_D / 2.0
+    num_z = tip_z + DS_NUM_IN * 25.4
+    assert FLAT_NUM_H / 2.0 + FLAT_TICK_THICK / 2.0 < 12.7, "numeral runs into a tick"
     for poke, bucket in top:
-        glyph, _, _ = build_text_solid(label, num_size, 0.0, head_mid + FLAT_NUM_H / 2.0, False, poke=poke)
+        glyph, _, glyph_w = build_text_solid(label, num_size, 0.0, num_z + FLAT_NUM_H / 2.0, False, poke=poke)
         bucket.append(glyph)
+    assert glyph_w < FLAT_STICK_W - 2.0, f"numeral ({glyph_w:.1f}mm) too wide for the shaft"
 
     contours, content_aspect = crop_contours_to_content(load_contours(MYTHOS_CONTOURS_PATH))
-    icon_w = FLAT_ICON_H / content_aspect
-    assert icon_w < FLAT_STICK_W - 2.0, f"icon ({icon_w:.1f}mm) too wide for the {FLAT_STICK_W}mm shaft"
+    icon_w = DS_ICON_H / content_aspect
+    assert DS_ICON_H < DS_HEAD_D - 2.0, f"icon ({DS_ICON_H:.1f}mm) too tall for the {DS_HEAD_D}mm head"
+    head_mid = r - DS_HEAD_D / 2.0
     for poke, bucket in top:
-        bucket.append(build_icon_solid(contours, icon_w, FLAT_ICON_H, 0.0, DS_ICON_Z + FLAT_ICON_H / 2.0,
+        bucket.append(build_icon_solid(contours, icon_w, DS_ICON_H, 0.0, head_mid + DS_ICON_H / 2.0,
                                         False, "deep_strike_icon", poke=poke))
 
     print(f"deep strike: tip -> head edge {r:.1f}mm, head chord {DS_HEAD_CHORD:.1f}mm")

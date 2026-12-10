@@ -83,7 +83,7 @@ Lay a marker along the edge of a deployment zone, triangles pointing into the zo
 
 ## 40K: Deep Strike and coherency
 
-**Deep Strike T:** put the tip on the nearest enemy base; the curved edge of the head is 8" from the tip. Set the unit up beyond that edge.
+**Deep Strike T:** put the tip on the nearest enemy base; the curved edge of the head is 8" from the tip. Set the unit up beyond that edge. Ticks on the shaft mark each inch from the tip, for shorter checks.
 
 **Coherency ring:** 9" across on the inside. Drop it over a unit: if every base touches the inside of the ring, every model is within 9" of every other. A unit that spills past the ring can still be in coherency; check those with a stick.
 
