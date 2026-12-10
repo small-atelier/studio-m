@@ -2137,12 +2137,20 @@ def build_deep_strikes():
 # every model is within 9" of every other one. The ring proves that half of
 # coherency; a unit can still be legal while spilling past the ring.
 # Narrower than the strips so it stays on a 260mm bed with room to spare.
-# Top face: "9" at the bottom of the ring, the Mythos icon at the top.
+# Spokes make it a wheel to hold over the unit: a thick bar across as the
+# handle, two thin spokes up and two down (60 deg apart), meeting at a hub.
+# Top face: "9" at top, bottom, left and right of the ring, the Mythos icon on
+# the hub.
 
 COHERENCY_IN = 9
 RING_W = 10.0
 RING_NUM_H = 7.0
 RING_ICON_H = 7.0
+RING_BAR_W = 12.7            # the handle bar across, same width as the sticks
+RING_SPOKE_W = 6.0
+RING_SPOKE_ANGLES = (60.0, 120.0, 240.0, 300.0)   # deg from the bar
+RING_HUB_R = 16.0
+RING_HUB_ICON_H = 16.0
 
 
 def _extrude_annulus(r_in, r_out, thickness, name, segments=360):
@@ -2170,6 +2178,25 @@ def build_coherency_ring():
     r_in = COHERENCY_IN * 25.4 / 2.0
     r_mid = r_in + RING_W / 2.0
     shell = _extrude_annulus(r_in, r_in + RING_W, PLATE_T, "coherency_shell")
+
+    # Spokes run from the centre to mid-band, so each one overlaps the ring.
+    bar = _extrude_profile(rect_points(2.0 * r_mid, RING_BAR_W), 0.0, PLATE_T, "coherency_bar")
+    spokes = []
+    for i, a in enumerate(RING_SPOKE_ANGLES):
+        ca, sa = math.cos(math.radians(a)), math.sin(math.radians(a))
+        hw = RING_SPOKE_W / 2.0
+        pts = [(-sa * hw, ca * hw), (r_mid * ca - sa * hw, r_mid * sa + ca * hw),
+               (r_mid * ca + sa * hw, r_mid * sa - ca * hw), (sa * hw, -ca * hw)]
+        spokes.append(_extrude_profile(pts, 0.0, PLATE_T, f"coherency_spoke_{i}"))
+    hub_pts = [(RING_HUB_R * math.cos(2 * math.pi * k / 96), RING_HUB_R * math.sin(2 * math.pi * k / 96))
+               for k in range(96)]
+    hub = _extrude_profile(hub_pts, 0.0, PLATE_T, "coherency_hub")
+    for piece in [bar] + spokes + [hub]:
+        prev = mesh_volume(shell)
+        apply_boolean(shell, piece, 'UNION')
+        vol = mesh_volume(shell)
+        assert vol > prev, f"coherency: union of {piece.name} lost volume ({prev:.1f} -> {vol:.1f})"
+    assert nonmanifold_fraction(shell) == 0.0, "coherency: spoke union left the shell non-manifold"
     apply_bevel(shell, BEVEL_W, BEVEL_SEGMENTS)
 
     inserts, cutters = [], []
@@ -2179,14 +2206,16 @@ def build_coherency_ring():
     probe_h = max(v.co.y for v in probe.data.vertices) - min(v.co.y for v in probe.data.vertices)
     bpy.data.objects.remove(probe, do_unlink=True)
     num_size = 10.0 * RING_NUM_H / probe_h
-    for poke, bucket in top:
-        glyph, _, _ = build_text_solid(label, num_size, 0.0, -r_mid + RING_NUM_H / 2.0, False, poke=poke)
-        bucket.append(glyph)
+    for cx, cz in ((0.0, r_mid), (0.0, -r_mid), (-r_mid, 0.0), (r_mid, 0.0)):
+        for poke, bucket in top:
+            glyph, _, _ = build_text_solid(label, num_size, cx, cz + RING_NUM_H / 2.0, False, poke=poke)
+            bucket.append(glyph)
 
     contours, content_aspect = crop_contours_to_content(load_contours(MYTHOS_CONTOURS_PATH))
-    icon_w = RING_ICON_H / content_aspect
+    icon_w = RING_HUB_ICON_H / content_aspect
+    assert math.hypot(icon_w, RING_HUB_ICON_H) / 2.0 < RING_HUB_R - 1.0, "hub icon overruns the hub"
     for poke, bucket in top:
-        bucket.append(build_icon_solid(contours, icon_w, RING_ICON_H, 0.0, r_mid + RING_ICON_H / 2.0,
+        bucket.append(build_icon_solid(contours, icon_w, RING_HUB_ICON_H, 0.0, RING_HUB_ICON_H / 2.0,
                                         False, "coherency_icon", poke=poke))
 
     print(f"coherency ring: inside {2 * r_in:.1f}mm, outside {2 * (r_in + RING_W):.1f}mm")
