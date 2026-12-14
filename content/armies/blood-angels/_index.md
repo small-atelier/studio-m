@@ -9,10 +9,9 @@ tags: []
 ![Army](gallery/studio-m-logo.png)
 
 ## Overview
-Death Company and Sanguinary Guard-led aggressive melee army — jump-pack units racing up the board
-while Assault Intercessors hold the objectives behind them. Nothing built yet; see the
-[40k Army List](army-40k/) for the planned progression from Chaplain up to Mephiston/The Sanguinor
-at 3000p.
+Dante and the Death Company leading an aggressive melee army — jump-pack units racing up the board
+while Intercessors hold the objectives behind them. Built from an old painted Firstborn collection plus
+the Armageddon, Indomitus and Leviathan boxes; see the [Roster](roster/) for what's owned.
 
 ## Army Building
 - [Roster](roster/) — owned, assembled, and wishlist models

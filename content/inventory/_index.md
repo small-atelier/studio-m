@@ -5,6 +5,9 @@ draft: false
 ---
 Paint, resin and filament stock, plus the printers and tools they're used with.
 
+## Miniatures
+- [Space Marines & Chaos Marines](minis/space-marines)
+
 ## 3D Printers (Resin)
 - [Resin Printers](printer/resin-model)
 - [Resin Stock](printer/resin)

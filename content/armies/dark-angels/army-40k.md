@@ -4,87 +4,309 @@ date: 2026-08-17
 draft: false
 ---
 
-Army-list sketches for Warhammer 40,000 (11th Edition), Dark Angels. Nothing is owned yet — everything below is a from-scratch guess to review before any buying starts. Model roster and per-unit build/paint status live on the [Roster](roster) page.
+Army lists for Warhammer 40,000 (11th Edition), Dark Angels — Deathwing and Ravenwing, with painted Firstborn
+holding the line. Every list uses owned models only (see the [Roster](../roster/)). Points are per Wahapedia;
+no Enhancements taken.
 
-**Reference:** [Wahapedia — Space Marines (11th Edition)](https://wahapedia.ru/wh40k11ed/factions/space-marines/) · [Munitorum Field Manual — Space Marines (official points)](https://mfm.warhammer-community.com/en/space-marines)
+**Reference:** [Wahapedia — Dark Angels (11th Edition)](https://wahapedia.ru/wh40k11ed/factions/space-marines/dark-angels) · [Munitorum Field Manual — Space Marines (official points)](https://mfm.warhammer-community.com/en/space-marines)
 
-|       |                 |               |
-|-------|----------------:|---------------|
-| 500p  |   Combat Patrol | not built yet |
-| 1000p |       Incursion | not built yet |
-| 2000p |    Strike Force | not built yet |
-| 3000p | Onslaught-sized | not built yet |
+|       |              |                                                                         |
+|-------|-------------:|-------------------------------------------------------------------------|
+| 1000p |    Incursion | [Shelf Starter](https://www.newrecruit.eu/app/list/B6Pcc) — 955p         |
+| 1000p |    Incursion | [Ravenwing](https://www.newrecruit.eu/app/list/MDM7p) — 975p             |
+| 2000p | Strike Force | [Deathwing Strike](https://www.newrecruit.eu/app/list/nDVrE) — 1930p     |
 
 ## Notes / Ideas
 
-- Theme: Deathwing/Ravenwing — Terminator-armoured elites backed by a fast bike screen, classic Inner Circle combo.
-- Detachment guess: **Inner Circle Task Force** — needs checking against the current Faction Pack once this actually gets built.
-- Warlord progression: Interrogator-Chaplain through 500p–2000p, replaced by **Azrael** at 3000p.
-- Belial is the Deathwing Terminators' dedicated Leader — attach once there's a squad worth it.
-- Land Raider Crusader is the Deathwing's transport once the collection reaches 2000p; Ravenwing stays fast and unembarked throughout.
+- Battle-size limits: Incursion 2 DP, 2 Enhancements, 2 units per datasheet; Strike Force 3 DP,
+  4 Enhancements, 3 units per datasheet (Battleline and Dedicated Transports double, Epic Heroes 1). A 3rd
+  copy of a datasheet costs more.
+- **Wrath of the Rock** (2 DP) — Dutiful Tenacity: attacks against `ADEPTUS ASTARTES INFANTRY` / `MOUNTED`
+  units with Strength greater than the unit's Toughness get -1 to wound.
+- **Inner Circle Task Force** (1 DP) — Vowed Target: pick one objective each Command phase; `DEATHWING
+  INFANTRY` attacks against enemy units within range of it get +1 to wound.
+- **Darkflight Pursuit** (1 DP) — Black-winged Vigilance: `RAVENWING FLY` ranged attacks have [IGNORES COVER];
+  Outrider Squads gain `BATTLELINE`.
+- **Company of Hunters** — the dedicated Ravenwing detachment; the competitive Ravenwing build pairs it with
+  Darkflight Pursuit around a Ravenwing Command Squad, Black Knights and massed bikes.
+- Proxies: Company Master Balthasar as a Captain, Turmiel as a Librarian, Interrogator-Chaplain Seraphicus as a
+  Chaplain; Firstborn Tactical Marines (32mm) as Intercessors; Dark Vengeance Ravenwing Bikers as Outriders;
+  the old Land Speeder as the current Land Speeder.
+- Anti-tank: Ballistus Dreadnought, Land Raider, Land Speeders at range; Deathwing Knights and Terminator power
+  fists up close. No infantry melta.
 
-## Army Ideas by Points Level
+## Army Lists
 
-Each bracket builds on the previous one. All points/quantities are guesses — nothing here is locked, no models bought.
+### Shelf Starter — 1000p
 
-### 500p
+[NewRecruit](https://www.newrecruit.eu/app/list/B6Pcc). Detachment: **Wrath of the Rock** (Dutiful Tenacity).
+Warlord: Balthasar. Painted and built shelf models only. 8 units, 955p.
 
-- [Interrogator-Chaplain](interrogator-chaplain), Warlord — 90p
-- [Deathwing Terminators](deathwing-terminators) ×5 — 190p
-- [Intercessors](intercessors) ×10 — 170p
+```text
+DA Shelf Starter (955 Points)
 
-**~450p**.
+Space Marines
+Dark Angels
+Incursion (1000 Points)
+Wrath of the Rock
 
-### 1000p
+CHARACTERS
 
-- [Interrogator-Chaplain](interrogator-chaplain), Warlord — 90p
-- [Deathwing Terminators](deathwing-terminators) ×5 — 190p
-- [Intercessors](intercessors) ×10 — 170p
-- [Ravenwing Black Knights](ravenwing-black-knights) ×5 — 170p
-- [Belial](belial) — 90p
-- [Ravenwing Bikers](ravenwing-bikers) ×5 — 140p
-- [Land Speeder Vengeance](land-speeder-vengeance) — 115p
+Captain (90 Points)
+  • Warlord
+  • 1x Heavy Bolt Pistol
+  • 1x Master-crafted Bolter
+  • 1x Master-crafted Power Weapon
 
-**~965p**.
+Librarian (75 Points)
+  • 1x Bolt Pistol
+  • 1x Force Weapon
+  • 1x Smite
 
-### 2000p
+Chaplain (60 Points)
+  • 1x Absolvor Bolt Pistol
+  • 1x Crozius Arcanum
 
-- [Interrogator-Chaplain](interrogator-chaplain), Warlord — 90p
-- [Belial](belial) — 90p
-- [Deathwing Terminators](deathwing-terminators) ×5 — 190p
-- [Deathwing Terminators](deathwing-terminators) ×5 (2nd unit) — 190p
-- [Deathwing Knights](deathwing-knights) ×5 — 200p
-- [Intercessors](intercessors) ×10 — 170p
-- [Intercessors](intercessors) ×10 (2nd unit) — 170p
-- [Ravenwing Black Knights](ravenwing-black-knights) ×5 — 170p
-- [Ravenwing Black Knights](ravenwing-black-knights) ×5 (2nd unit) — 170p
-- [Ravenwing Bikers](ravenwing-bikers) ×5 — 140p
-- [Land Speeder Vengeance](land-speeder-vengeance) — 115p
-- [Land Raider Crusader](land-raider-crusader) — 240p
+BATTLELINE
 
-**~1,935p**. New kits needed beyond 1000p: 2nd Deathwing Terminators unit, Deathwing Knights, 2nd Intercessors unit, 2nd Ravenwing Black Knights unit, Land Raider Crusader.
+Intercessor Squad (150 Points)
+  • 1x Intercessor Sergeant
+    ◦ 1x Bolt Pistol
+    ◦ 1x Bolt Rifle
+    ◦ 1x Knives and Fists
+  • 9x Intercessor
+    ◦ 9x Bolt Pistol
+    ◦ 9x Bolt Rifle
+    ◦ 9x Knives and Fists
 
-### 3000p — stretch (aspirational)
+Intercessor Squad (150 Points)
+  • 1x Intercessor Sergeant
+    ◦ 1x Bolt Pistol
+    ◦ 1x Bolt Rifle
+    ◦ 1x Knives and Fists
+  • 9x Intercessor
+    ◦ 9x Bolt Pistol
+    ◦ 9x Bolt Rifle
+    ◦ 9x Knives and Fists
 
-- [Azrael](azrael), Warlord — 100p
-- [Interrogator-Chaplain](interrogator-chaplain) — 90p
-- [Belial](belial) — 90p
-- [Deathwing Terminators](deathwing-terminators) ×5 — 190p
-- [Deathwing Terminators](deathwing-terminators) ×5 (2nd unit) — 190p
-- [Deathwing Knights](deathwing-knights) ×5 — 200p
-- [Deathwing Knights](deathwing-knights) ×5 (2nd unit) — 200p
-- [Intercessors](intercessors) ×10 — 170p
-- [Intercessors](intercessors) ×10 (2nd unit) — 170p
-- [Intercessors](intercessors) ×10 (3rd unit) — 170p
-- [Ravenwing Black Knights](ravenwing-black-knights) ×5 — 170p
-- [Ravenwing Black Knights](ravenwing-black-knights) ×5 (2nd unit) — 170p
-- [Ravenwing Bikers](ravenwing-bikers) ×5 — 140p
-- [Ravenwing Bikers](ravenwing-bikers) ×5 (2nd unit) — 140p
-- [Land Speeder Vengeance](land-speeder-vengeance) — 115p
-- [Land Speeder Vengeance](land-speeder-vengeance) (2nd) — 115p
-- [Land Raider Crusader](land-raider-crusader) — 240p
-- [Land Raider Crusader](land-raider-crusader) (2nd) — 240p
+Intercessor Squad (150 Points)
+  • 1x Intercessor Sergeant
+    ◦ 1x Bolt Pistol
+    ◦ 1x Bolt Rifle
+    ◦ 1x Knives and Fists
+  • 9x Intercessor
+    ◦ 9x Bolt Pistol
+    ◦ 9x Bolt Rifle
+    ◦ 9x Knives and Fists
 
-**~2,900p** — new kits beyond 2000p: **Azrael**, 2nd Deathwing Knights unit, 2nd Land Speeder Vengeance, 3rd Intercessors unit, 2nd Ravenwing Bikers unit, 2nd Land Raider Crusader.
+OTHER DATASHEETS
 
-*(All of the above is a guess pending real points, a picked detachment, and NewRecruit — nothing is locked.)*
+Terminator Squad (190 Points)
+  • 1x Terminator Sergeant
+    ◦ 1x Power Fist
+    ◦ 1x Storm Bolter
+  • 4x Terminator
+    ◦ 4x Power Fist
+    ◦ 4x Storm Bolter
+
+Outrider Squad (90 Points)
+  • 1x Outrider Sergeant
+    ◦ 1x Chainsword
+    ◦ 1x Heavy Bolt Pistol
+    ◦ 1x Twin Bolt Rifle
+  • 2x Outrider
+    ◦ 2x Chainsword
+    ◦ 2x Heavy Bolt Pistol
+    ◦ 2x Twin Bolt Rifle
+```
+
+### Ravenwing — 1000p
+
+[NewRecruit](https://www.newrecruit.eu/app/list/MDM7p). Detachment: **Darkflight Pursuit** (Black-winged
+Vigilance). Warlord: Azrael. 8 units, 975p.
+
+```text
+DA Ravenwing-ish (975 Points)
+
+Space Marines
+Dark Angels
+Incursion (1000 Points)
+Darkflight Pursuit
+
+CHARACTERS
+
+Azrael (150 Points)
+  • Warlord
+  • 1x Lion's Wrath
+  • 1x The Lion Helm
+  • 1x The Sword of Secrets
+
+Librarian (75 Points)
+  • 1x Bolt Pistol
+  • 1x Force Weapon
+  • 1x Smite
+
+BATTLELINE
+
+Intercessor Squad (150 Points)
+  • 1x Intercessor Sergeant
+    ◦ 1x Bolt Pistol
+    ◦ 1x Bolt Rifle
+    ◦ 1x Knives and Fists
+  • 9x Intercessor
+    ◦ 9x Bolt Pistol
+    ◦ 9x Bolt Rifle
+    ◦ 9x Knives and Fists
+
+OTHER DATASHEETS
+
+Outrider Squad (90 Points)
+  • 1x Outrider Sergeant
+    ◦ 1x Chainsword
+    ◦ 1x Heavy Bolt Pistol
+    ◦ 1x Twin Bolt Rifle
+  • 2x Outrider
+    ◦ 2x Chainsword
+    ◦ 2x Heavy Bolt Pistol
+    ◦ 2x Twin Bolt Rifle
+
+Outrider Squad (90 Points)
+  • 1x Outrider Sergeant
+    ◦ 1x Chainsword
+    ◦ 1x Heavy Bolt Pistol
+    ◦ 1x Twin Bolt Rifle
+  • 2x Outrider
+    ◦ 2x Chainsword
+    ◦ 2x Heavy Bolt Pistol
+    ◦ 2x Twin Bolt Rifle
+
+Land Speeder (115 Points)
+  • 1x Armoured Impact
+  • 1x Multi-melta
+  • 1x Onslaught Gatling Cannon
+  • 1x Stormfury Missile Launcher
+
+Land Speeder (115 Points)
+  • 1x Armoured Impact
+  • 1x Multi-melta
+  • 1x Onslaught Gatling Cannon
+  • 1x Stormfury Missile Launcher
+
+Terminator Squad (190 Points)
+  • 1x Terminator Sergeant
+    ◦ 1x Power Fist
+    ◦ 1x Storm Bolter
+  • 4x Terminator
+    ◦ 4x Power Fist
+    ◦ 4x Storm Bolter
+```
+
+### Deathwing Strike — 2000p
+
+[NewRecruit](https://www.newrecruit.eu/app/list/nDVrE). Detachments: **Wrath of the Rock** (Dutiful Tenacity) +
+**Inner Circle Task Force** (Vowed Target), 3 DP. Warlord: Azrael. 13 units, 1930p.
+
+```text
+DA Deathwing Strike (1930 Points)
+
+Space Marines
+Dark Angels
+Strike Force (2000 Points)
+Wrath of the Rock
+Inner Circle Task Force
+
+CHARACTERS
+
+Azrael (150 Points)
+  • Warlord
+  • 1x Lion's Wrath
+  • 1x The Lion Helm
+  • 1x The Sword of Secrets
+
+Captain in Terminator Armour (90 Points)
+  • 1x Relic Weapon
+  • 1x Storm Bolter
+
+Librarian in Terminator Armour (80 Points)
+  • 1x Force Weapon
+  • 1x Smite
+  • 1x Storm Bolter
+
+Librarian (75 Points)
+  • 1x Bolt Pistol
+  • 1x Force Weapon
+  • 1x Smite
+
+BATTLELINE
+
+Intercessor Squad (150 Points)
+  • 1x Intercessor Sergeant
+    ◦ 1x Bolt Pistol
+    ◦ 1x Bolt Rifle
+    ◦ 1x Knives and Fists
+  • 9x Intercessor
+    ◦ 9x Bolt Pistol
+    ◦ 9x Bolt Rifle
+    ◦ 9x Knives and Fists
+
+Intercessor Squad (150 Points)
+  • 1x Intercessor Sergeant
+    ◦ 1x Bolt Pistol
+    ◦ 1x Bolt Rifle
+    ◦ 1x Knives and Fists
+  • 9x Intercessor
+    ◦ 9x Bolt Pistol
+    ◦ 9x Bolt Rifle
+    ◦ 9x Knives and Fists
+
+OTHER DATASHEETS
+
+Deathwing Knights (255 Points)
+  • 1x Knight Master
+    ◦ 1x Great Weapon of the Unforgiven
+  • 4x Deathwing Knight
+    ◦ 4x Mace of Absolution
+
+Terminator Squad (190 Points)
+  • 1x Terminator Sergeant
+    ◦ 1x Power Fist
+    ◦ 1x Storm Bolter
+  • 4x Terminator
+    ◦ 4x Power Fist
+    ◦ 4x Storm Bolter
+
+Terminator Squad (190 Points)
+  • 1x Terminator Sergeant
+    ◦ 1x Power Fist
+    ◦ 1x Storm Bolter
+  • 4x Terminator
+    ◦ 4x Power Fist
+    ◦ 4x Storm Bolter
+
+Outrider Squad (90 Points)
+  • 1x Outrider Sergeant
+    ◦ 1x Chainsword
+    ◦ 1x Heavy Bolt Pistol
+    ◦ 1x Twin Bolt Rifle
+  • 2x Outrider
+    ◦ 2x Chainsword
+    ◦ 2x Heavy Bolt Pistol
+    ◦ 2x Twin Bolt Rifle
+
+Land Speeder (115 Points)
+  • 1x Armoured Impact
+  • 1x Multi-melta
+  • 1x Onslaught Gatling Cannon
+  • 1x Stormfury Missile Launcher
+
+Ballistus Dreadnought (150 Points)
+  • 1x Armoured Feet
+  • 1x Ballistus Lascannon
+  • 1x Ballistus Missile Launcher
+  • 1x Storm Bolters
+
+Land Raider (245 Points)
+  • 1x Armoured Tracks
+  • 2x Godhammer Lascannon
+  • 1x Twin Heavy Bolter
+```

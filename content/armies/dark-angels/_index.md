@@ -8,8 +8,9 @@ tags: []
 
 ## Overview
 Deathwing and Ravenwing combo — Terminator-armoured elites backed by a fast bike screen, the classic
-Inner Circle one-two punch. Nothing built yet; see the [40k Army List](army-40k/) for the planned
-progression from Interrogator-Chaplain up to Azrael at 3000p.
+Inner Circle one-two punch, with painted Firstborn holding the line. Built from an old painted
+collection, Dark Vengeance, and the Wrath of the Soulforge King, Leviathan, Indomitus and Armageddon boxes;
+see the [Roster](roster/) for what's owned.
 
 ## Paint Recipes / Techniques
 - [Rhino Airbrush Repaint Workflow](rhino-workflow/)
