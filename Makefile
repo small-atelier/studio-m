@@ -45,6 +45,7 @@ serve:
 		--port $(PORT) \
 		--baseURL http://localhost:$(PORT)/ \
 		--disableFastRender \
+		--cleanDestinationDir \
 		--buildDrafts \
 		--buildFuture
 
