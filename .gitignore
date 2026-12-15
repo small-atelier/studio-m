@@ -34,4 +34,5 @@ tmp/
 /blender/kitbash/input/
 /blender/kitbash/out/
 /blender/kitbash/.venv/
+/tools/armylist/.venv/
 __pycache__/
