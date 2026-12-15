@@ -8,8 +8,6 @@ Owned Blood Angels models, from the [Marine stock-take](/inventory/minis/space-m
 their per-unit page and, from there, to the [Wahapedia](https://wahapedia.ru/wh40k11ed/factions/space-marines/)
 datasheet.
 
-Points live on the [40k Army List](army-40k) page.
-
 ## Owned — Painted
 
 | Unit | Model / Options | Qty | Notes |
@@ -20,7 +18,7 @@ Points live on the [40k Army List](army-40k) page.
 | Scout Squad | Firstborn | 5 | |
 | [Baal Predator](baal-predator) | | 1 | |
 | Rhino | Death Company Rhino | 1 | |
-| Dreadnought | old Firstborn kit | 2 | Legends |
+| Dreadnought | old Firstborn kit | 2 | |
 
 ## Owned — Built
 

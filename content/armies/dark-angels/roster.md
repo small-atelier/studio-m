@@ -8,8 +8,6 @@ Owned Dark Angels models, from the [Marine stock-take](/inventory/minis/space-ma
 their per-unit page and, from there, to the [Wahapedia](https://wahapedia.ru/wh40k11ed/factions/space-marines/)
 datasheet.
 
-Points live on the [40k Army List](army-40k) page.
-
 ## Owned — Painted
 
 | Unit | Model / Options | Qty | Notes |
