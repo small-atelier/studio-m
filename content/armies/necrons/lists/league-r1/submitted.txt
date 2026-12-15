@@ -1,0 +1,55 @@
++++++++++++++++++++++++++++++++++++++++++++++++
++ FACTION KEYWORD: Xenos - Necrons
++ DETACHMENT: Cursed Legion (Cold Fervour)
++ FORCE DISPOSITION: Purge the Foe
++ TOTAL ARMY POINTS: 735pts
++
++ WARLORD: Char1: Overlord
++ ENHANCEMENT: Destroyer Ankh (on Char1: Overlord)
++ NUMBER OF UNITS: 8
++ SECONDARY: - Assassination: 3 Characters
++++++++++++++++++++++++++++++++++++++++++++++++
+
+CHARACTER
+
+Overlord (110 pts)
+• 1x Voidscythe
+• Warlord, Resurrection orb
+• Destroyer Ankh (+20 pts)
+
+Royal Warden (50 pts)
+• 1x Close combat weapon
+• 1x Relic gauss blaster
+
+Skorpekh Lord (90 pts)
+• 1x Enmitic annihilator
+• 1x Flensing claw
+• 1x Hyperphase harvester
+
+BATTLELINE
+
+Necron Warriors (80 pts)
+• 10x Warrior
+    • 10x Close combat weapon
+    • 10x Gauss reaper
+
+Necron Warriors (80 pts)
+• 10x Warrior
+    • 10x Close combat weapon
+    • 10x Gauss reaper
+
+OTHER DATASHEETS
+
+Lychguard (160 pts)
+• 10x Lychguard
+    • 10x Warscythe
+
+Ophydian Destroyers (80 pts)
+• 3x Ophydian Destroyer
+    • 3x Ophydian hyperphase weapons
+
+Skorpekh Destroyers (85 pts)
+• 3x Skorpekh Destroyer
+    • 3x Skorpekh hyperphase weapons
+
+Created with newrecruit.eu v35.71

@@ -1,0 +1,98 @@
+Escalation - 1250 (Final) (1,245 Points)
+
+Necrons
+Cursed Legion (2 Detachment Points)
+Purge the Foe
+Incursion (1,250 Points)
+
+ATTACHED UNITS
+
+Attached unit 1
+
+Royal Warden (50 Points)
+  • Attached as: Leader (Character)
+  • 1x Close combat weapon
+  • 1x Relic gauss blaster
+
+Immortals (65 Points)
+  • Attached as: Bodyguard (Battleline)
+  • 5x Immortal
+     ◦ 5x Close combat weapon
+     ◦ 5x Gauss blaster
+
+Attached unit 2
+
+Plasmancer (60 Points)
+  • Attached as: Support (Character)
+  • 1x Plasmic lance
+
+Necron Warriors (85 Points)
+  • Attached as: Bodyguard (Battleline)
+  • 10x Warrior
+     ◦ 10x Close combat weapon
+     ◦ 10x Gauss flayer
+
+Attached unit 3
+
+Overlord (110 Points)
+  • Attached as: Leader (Character)
+  • Warlord
+  • 1x Resurrection orb
+  • 1x Voidscythe
+  • Enhancements: Destroyer Ankh
+
+Lychguard (160 Points)
+  • Attached as: Bodyguard
+  • 10x Lychguard
+     ◦ 10x Warscythe
+
+Attached unit 4
+
+Skorpekh Lord (95 Points)
+  • Attached as: Leader (Character)
+  • 1x Enmitic annihilator
+  • 1x Flensing claw
+  • 1x Hyperphase harvester
+
+Skorpekh Destroyers (85 Points)
+  • Attached as: Bodyguard
+  • 3x Skorpekh Destroyer
+     ◦ 3x Skorpekh hyperphase weapons
+
+CHARACTERS
+
+Overlord (90 Points)
+  • 1x Overlord's blade
+  • 1x Tachyon arrow
+
+BATTLELINE
+
+Necron Warriors (85 Points)
+  • 10x Warrior
+     ◦ 10x Close combat weapon
+     ◦ 10x Gauss reaper
+
+Necron Warriors (85 Points)
+  • 10x Warrior
+     ◦ 10x Close combat weapon
+     ◦ 10x Gauss flayer
+
+OTHER DATASHEETS
+
+Canoptek Reanimator (75 Points)
+  • 2x Atomiser beam
+  • 1x Reanimator's claws
+
+Canoptek Scarab Swarms (40 Points)
+  • 3x Canoptek Scarab Swarm
+     ◦ 3x Feeder mandibles
+
+Canoptek Scarab Swarms (80 Points)
+  • 6x Canoptek Scarab Swarm
+     ◦ 6x Feeder mandibles
+
+Ophydian Destroyers (80 Points)
+  • 3x Ophydian Destroyer
+     ◦ 3x Ophydian hyperphase weapons
+
+Exported with New Recruit v37.7, Data Version: v28

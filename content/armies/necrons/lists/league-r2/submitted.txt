@@ -1,0 +1,38 @@
++++++++++++++++++++++++++++++++++++++++++++++++
++ FACTION KEYWORD: Xenos - Necrons
++ DETACHMENT: Cursed Legion (Cold Fervour)
++ FORCE DISPOSITION: Purge the Foe
++ TOTAL ARMY POINTS: 990pts
++
++ WARLORD: Char1: Overlord
++ ENHANCEMENT: Destroyer Ankh (on Char1: Overlord)
+& Murdermind (on Char4: Technomancer)
++ NUMBER OF UNITS: 11
++ SECONDARY: - Bring It Down: (1x2) - Assassination: 4 Characters
++++++++++++++++++++++++++++++++++++++++++++++++
+
+Char1: 1x Overlord (110 pts): Warlord, Resurrection orb, Voidscythe
+Enhancement: Destroyer Ankh (+20 pts)
+Leading Lychguard
+Char2: 1x Royal Warden (50 pts): Close combat weapon, Relic gauss blaster
+Leading Immortals
+Char3: 1x Skorpekh Lord (95 pts): Enmitic annihilator, Flensing claw, Hyperphase harvester
+Leading Skorpekh Destroyers
+Char4: 1x Technomancer (95 pts): Staff of light
+Enhancement: Murdermind (+15 pts)
+Supporting Necron Warriors[1]
+
+5x Immortals (70 pts): 5 with Close combat weapon, Gauss blaster
+  Attached to Royal Warden
+10x Necron Warriors (85 pts): 10 with Close combat weapon, Gauss reaper
+  Attached to Technomancer
+10x Necron Warriors (85 pts): 10 with Close combat weapon, Gauss flayer
+
+1x Canoptek Reanimator (75 pts): 2x Atomiser beam, Reanimator's claws
+10x Lychguard (160 pts): 10 with Warscythe
+  Attached to Overlord
+3x Ophydian Destroyers (80 pts): 3 with Ophydian hyperphase weapons
+3x Skorpekh Destroyers (85 pts): 3 with Skorpekh hyperphase weapons
+  Attached to Skorpekh Lord
+
+Created with newrecruit.eu v36.28

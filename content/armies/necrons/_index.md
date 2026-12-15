@@ -46,6 +46,6 @@ Warhammer 40,000 (11th Edition) lists. Each one prints as unit cards.
 
 ## Escalation League
 
-Mythos 40K escalation league, September 2026 – January 2027 ([tournament page](https://ecksen.com/tournament/2555)). Casual/beginner-friendly, one round per calendar month, points climbing each round: Incursion through October, Strike Force from November. Primary detachment **Cursed Legion** (Destroyer Cult-heavy lists); **Hand of the Dynasty** for Warriors/Immortals-heavy lists with no Destroyer Cult presence.
+Mythos 40K escalation league, September 2026 – January 2027 ([tournament page](https://ecksen.com/tournament/2555)). Casual/beginner-friendly, one round per calendar month, points climbing each round: Incursion through November, Strike Force from December. Primary detachment **Cursed Legion** (Destroyer Cult-heavy lists); **Hand of the Dynasty** for Warriors/Immortals-heavy lists with no Destroyer Cult presence.
 
 {{< armylists group="escalation-league" >}}
