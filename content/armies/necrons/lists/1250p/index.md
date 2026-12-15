@@ -1,5 +1,5 @@
 ---
-title: "1250p"
+title: "Night Scythe and Tomb Blades"
 date: 2026-12-15
 draft: false
 weight: 1250

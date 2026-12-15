@@ -1,5 +1,5 @@
 ---
-title: "1500p"
+title: "Helbrute and Enlightened"
 date: 2026-12-15
 draft: false
 weight: 1500

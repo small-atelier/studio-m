@@ -1,5 +1,5 @@
 ---
-title: "750p — two bricks with Leaders"
+title: "Two bricks with Leaders"
 date: 2026-12-15
 draft: false
 weight: 750

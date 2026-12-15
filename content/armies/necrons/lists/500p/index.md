@@ -1,5 +1,5 @@
 ---
-title: "500p"
+title: "Session 0"
 date: 2026-12-15
 draft: false
 weight: 500

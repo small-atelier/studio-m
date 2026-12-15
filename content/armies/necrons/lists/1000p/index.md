@@ -1,5 +1,5 @@
 ---
-title: "1000p"
+title: "Lychguard"
 date: 2026-12-15
 draft: false
 weight: 1000

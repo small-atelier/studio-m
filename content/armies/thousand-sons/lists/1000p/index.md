@@ -1,9 +1,9 @@
 ---
-title: "1000p"
+title: "Rhinos"
 date: 2026-12-15
 draft: false
 weight: 1000
-description: "All 40 Rubric Marines (5+10+5), two Rhinos for the small squads, Terminators, Tzaangors."
+description: "Three Rubric squads (5+10+5), two Rhinos for the small squads, Terminators, Tzaangors."
 format: "Incursion"
 newrecruit: "https://www.newrecruit.eu/app/list/CVslG"
 showPrint: false

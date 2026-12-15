@@ -1,5 +1,5 @@
 ---
-title: "3000p — stretch"
+title: "C'tan and Monolith (stretch)"
 date: 2026-12-15
 draft: false
 weight: 3000

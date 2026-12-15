@@ -1,5 +1,5 @@
 ---
-title: "750p — Hand of the Dynasty"
+title: "Hand of the Dynasty"
 date: 2026-12-15
 draft: false
 weight: 750

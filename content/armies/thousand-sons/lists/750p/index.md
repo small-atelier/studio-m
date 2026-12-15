@@ -1,5 +1,5 @@
 ---
-title: "750p"
+title: "Scarab Occult Terminators"
 date: 2026-12-15
 draft: false
 weight: 750

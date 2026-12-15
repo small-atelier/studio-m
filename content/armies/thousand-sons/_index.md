@@ -27,7 +27,7 @@ Warhammer 40,000 (11th Edition) lists. Each one prints as unit cards.
 {{< armylists >}}
 
 ### Notes
-- The owned + assembled pool (Ahriman, Infernal Master, 5 Scarab Occult Terminators, 2 Chaos Spawn, 20 Tzaangors, 40 Rubric Marines) tops out around **1,355p** (cheapest per-model split): every list through 1,250p is built from models already owned. 1,500p and up pull from the [Wishlist](roster/#wishlist).
+- Lists through 1,250p use owned models only (see the [Roster](roster/)); 1,500p and up also pull from the [Wishlist](roster/#wishlist).
 
 ## Mythos Escalation League 2026
 
