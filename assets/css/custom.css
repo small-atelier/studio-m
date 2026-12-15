@@ -58,46 +58,32 @@ html.dark .thumbnail_card {
   }
 }
 
-/* ── Print recipe button ─────────────────────────────────────────── */
-.recipe-print-btn {
-  display: flex;
-  justify-content: flex-end;
-  margin-bottom: 1rem;
+/* ── Print link (under the page title) ───────────────────────────── */
+.print-link {
+  margin: -0.5rem 0 1rem;
+  font-size: 0.8rem;
 }
 
-.recipe-print-btn button {
+.print-link a {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 5px 12px;
-  border-radius: 6px;
-  font-size: 0.875rem;
-  font-family: inherit;
-  background: #e5e7eb;
-  color: #374151;
-  border: 1px solid #d1d5db;
-  cursor: pointer;
-  transition: background 0.15s;
+  gap: 5px;
+  color: #6b7280;
+  text-decoration: none;
 }
 
-html.dark .recipe-print-btn button {
-  background: #374151;
-  color: #d1d5db;
-  border-color: #4b5563;
+html.dark .print-link a {
+  color: #9ca3af;
 }
 
-.recipe-print-btn button:hover {
-  background: #d1d5db;
-}
-
-html.dark .recipe-print-btn button:hover {
-  background: #4b5563;
+.print-link a:hover {
+  text-decoration: underline;
 }
 
 /* ── Print / Save-as-PDF styles ──────────────────────────────────── */
 @media print {
   /* Hide all site chrome */
-  .recipe-print-btn,
+  .print-link,
   .main-menu,
   #the-top,
   #site-footer,
