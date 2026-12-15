@@ -25,9 +25,13 @@ A very, very cool Necron Army.
 - [Basing](base/)
 - [Color schemes](paint/)
 
-## Army Building
+## Reference
+- [Core rules (play reference)](/reference/40k-play-reference.html)
+- [Wahapedia — Necrons (11th Edition)](https://wahapedia.ru/wh40k11ed/factions/necrons/)
+- [Munitorum Field Manual — Necrons (official points)](https://mfm.warhammer-community.com/en/necrons)
+- [Necrons Faction Pack (official detachment/datasheet rules)](https://assets.warhammer-community.com/eng_09-06_warhammer40000_faction_pack_necrons-qodfthk7tt-bzeqy07okc.pdf)
 
-**Reference:** [Core rules (play reference)](/reference/40k-play-reference.html) · [Wahapedia — Necrons (11th Edition)](https://wahapedia.ru/wh40k11ed/factions/necrons/) · [Munitorum Field Manual — Necrons (official points)](https://mfm.warhammer-community.com/en/necrons) · [Necrons Faction Pack (official detachment/datasheet rules)](https://assets.warhammer-community.com/eng_09-06_warhammer40000_faction_pack_necrons-qodfthk7tt-bzeqy07okc.pdf)
+## Army Building
 
 {{< armylists >}}
 
