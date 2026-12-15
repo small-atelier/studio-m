@@ -26,5 +26,7 @@
   "w40k_lc_half": {"path": "w40k_lc_half.png", "note": "half-filled ring drawn to match the Lucide stroke - w40k table tokens (half-strength)"},
   "w40k_lc_heart": {"path": "w40k_lc_heart.png", "note": "Lucide (ISC), rendered at stroke 2.6/24 and filled - w40k table tokens (wound trays)"},
   "w40k_lc_swords": {"path": "w40k_lc_swords.png", "note": "Lucide (ISC), rendered at stroke 2.6/24 - w40k card box (attacker well)"},
+  "w40k_lc_reticle": {"path": "w40k_lc_reticle.png", "note": "ring + dot + cross reticle drawn to match the Lucide 2.6/24 stroke (source/w40k_lc_reticle.svg) - T'au markerlight tokens; gaps >= 1.3mm at 14mm"},
+  "w40k_lc_triangle": {"path": "w40k_lc_triangle.png", "note": "Lucide (ISC), rendered at stroke 2.6/24 - T'au markerlight tokens"},
   "w40k_lc_refresh-cw": {"path": "w40k_lc_refresh-cw.png", "note": "Lucide (ISC), rendered at stroke 2.6/24 - w40k card box (mission well)"}
 }
