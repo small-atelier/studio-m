@@ -17,6 +17,7 @@ Unit names link out to their [Wahapedia](https://wahapedia.ru/wh40k11ed/factions
 | Tzaangors   | Pistol & Chainsword       | 10  |       |
 | Tzaangors   | Melee                     | 7   |       |
 | Tzaangors   | Banner, Musician, Brayhorn | 3   |       |
+| Tzaangors   | Tzaangor blades           | 10  |       |
 
 
 ## Assembled — Unpainted
