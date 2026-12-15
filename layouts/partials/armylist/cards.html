@@ -25,7 +25,17 @@
 {{- range $units -}}
   {{- if not ($att.Get (printf "attached:%s" .id)) -}}
     {{- $members := slice . -}}
-    {{- with $att.Get .id }}{{ $members = $members | append . }}{{ end -}}
+    {{- /* members print reversed (characters before bodyguard): Supports go ahead of
+      Leaders here so the title reads Leader + Support + unit */ -}}
+    {{- with $att.Get .id -}}
+      {{- $leaders := slice -}}
+      {{- range . -}}
+        {{- $support := false -}}
+        {{- with .profiles }}{{ if where . "name" "Support" }}{{ $support = true }}{{ end }}{{ end -}}
+        {{- if $support }}{{ $members = $members | append . }}{{ else }}{{ $leaders = $leaders | append . }}{{ end -}}
+      {{- end -}}
+      {{- $members = $members | append $leaders -}}
+    {{- end -}}
     {{- $multi := gt (len $members) 1 -}}
     {{- $s := newScratch -}}
     {{- range slice "statSeen" "abilities" "weapons" "ruleSeen" }}{{ $s.Set . dict }}{{ end -}}

@@ -154,7 +154,15 @@ def build_cards(selections):
             if a.get("type") == "outgoing" and a["to"] in by_id:
                 by_id[a["to"]].members.append(s)
                 attached.add(s["id"])
+    # members print reversed (characters before bodyguard): keep Supports ahead of Leaders
+    # here so the title reads Leader + Support + unit
+    for card in by_id.values():
+        card.members[1:] = sorted(card.members[1:], key=lambda m: not is_support(m))
     return [by_id[s["id"]] for s in units if s["id"] not in attached]
+
+
+def is_support(sel):
+    return any(p["name"] == "Support" for p in sel.get("profiles", []))
 
 
 def army_rules(cards):
