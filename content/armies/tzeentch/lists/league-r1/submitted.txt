@@ -1,0 +1,63 @@
++++++++++++++++++++++++++++++++++++++++++++++++
++ FACTION KEYWORD: Chaos - Chaos Daemons
++ DETACHMENT: Lords of the Warp, Warptide (Loci of Power)
++ FORCE DISPOSITION: Take and Hold
++ TOTAL ARMY POINTS: 750pts
++
++ WARLORD: Char2: Fluxmaster
++ ENHANCEMENT: Swollen with Power (on Char1: Fateskimmer)
+& Swollen with Power (on Char2: Fluxmaster)
++ NUMBER OF UNITS: 7
++ SECONDARY: - Assassination: 2 Characters
++++++++++++++++++++++++++++++++++++++++++++++++
+
+CHARACTER
+
+Fateskimmer (105 pts)
+• 1x Arcane Fireball
+• 1x Herald combat weapon
+• 1x Screamer bites
+• Swollen with Power (+10 pts)
+
+Fluxmaster (80 pts)
+• 1x Arcane Fireball
+• 1x Herald combat weapon
+• Warlord
+• Swollen with Power (+10 pts)
+
+BATTLELINE
+
+Blue Horrors (125 pts)
+• 10x Blue Horror
+    • 10x Blue claws
+    • 10x Coruscating Blue flames
+
+Pink Horrors (150 pts)
+• 10x Pink Horror
+    • 10x Coruscating Pink flames
+    • 10x Pink claws
+    • Instrument of Chaos, Daemonic Icon
+
+OTHER DATASHEETS
+
+Flamers (65 pts)
+• 1x Pyrocaster
+    • 1x Flamer mouths
+    • 1x Flickering Flames
+• 2x Flamer
+    • 2x Flamer mouths
+    • 2x Flickering Flames
+
+Flamers (65 pts)
+• 1x Pyrocaster
+    • 1x Flamer mouths
+    • 1x Flickering Flames
+• 2x Flamer
+    • 2x Flamer mouths
+    • 2x Flickering Flames
+
+Screamers (160 pts)
+• 6x Screamer
+    • 6x Lamprey bite
+
+Created with newrecruit.eu v35.71

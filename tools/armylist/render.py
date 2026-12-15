@@ -33,9 +33,25 @@ def chars(profile):
 
 
 def md(text):
-    """NewRecruit description markdown -> HTML (keywords, bold, 2-level bullets)."""
-    out, depth = [], 0
+    """NewRecruit description markdown -> HTML (keywords, bold, 2-level bullets, pipe tables)."""
+    out, depth, table = [], 0, []
+
+    def flush_table():
+        if not table:
+            return
+        rows = [[inline(c.strip()) for c in r.strip().strip("|").split("|")] for r in table
+                if not re.match(r"^\s*\|[\s|:-]+\|\s*$", r)]
+        head, body = rows[0], rows[1:]
+        out.append("<table><thead><tr>" + "".join(f"<th>{c}</th>" for c in head) + "</tr></thead><tbody>"
+                   + "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in body)
+                   + "</tbody></table>")
+        table.clear()
+
     for line in text.split("\n"):
+        if re.match(r"^\s*\|.*\|\s*$", line):
+            table.append(line)
+            continue
+        flush_table()
         m = re.match(r"^( *)- (.*)$", line)
         if m:
             level = len(m.group(1)) // 2 + 1
@@ -51,6 +67,7 @@ def md(text):
                 out.append("</ul>")
                 depth -= 1
             out.append(f"<p>{inline(line)}</p>")
+    flush_table()
     out.extend("</ul>" for _ in range(depth))
     return "".join(out)
 

@@ -1,0 +1,31 @@
++++++++++++++++++++++++++++++++++++++++++++++++
++ FACTION KEYWORD: Chaos - Chaos Daemons
++ DETACHMENT: Lords of the Warp, Warptide (Loci of Power)
++ FORCE DISPOSITION: Take and Hold
++ TOTAL ARMY POINTS: 1000pts
++
++ WARLORD: Char1: Kairos Fateweaver
++ NUMBER OF UNITS: 9
++ SECONDARY: - Bring It Down: (1x6) - Assassination: 5 Characters
++++++++++++++++++++++++++++++++++++++++++++++++
+
+Char2: 1x Changecaster (60 pts): Arcane Fireball, Herald combat weapon
+Char3: 1x Changecaster (60 pts): Arcane Fireball, Herald combat weapon
+Char4: 1x Exalted Flamer (65 pts): Fires of Tzeentch, Flamer mouths
+Char5: 1x Fluxmaster (70 pts): Arcane Fireball, Herald combat weapon
+Char1: 1x Kairos Fateweaver (305 pts): Warlord, Infernal Gateway, Staff of Tomorrow
+
+10x Pink Horrors (150 pts)
+  8 with Coruscating Pink flames, Pink claws
+  1 with Instrument of Chaos, Coruscating Pink flames, Pink claws
+  1 with Daemonic Icon, Coruscating Pink flames, Pink claws
+
+3x Flamers (65 pts)
+• 1x Pyrocaster: Flamer mouths, Flickering Flames
+• 2x Flamer: 2 with Flamer mouths, Flickering Flames
+3x Flamers (65 pts)
+• 1x Pyrocaster: Flamer mouths, Flickering Flames
+• 2x Flamer: 2 with Flamer mouths, Flickering Flames
+6x Screamers (160 pts): 6 with Lamprey bite
+
+Created with newrecruit.eu v36.28
