@@ -1,8 +1,11 @@
-{{- /* Every army list of this section (page bundles under lists/), sorted by weight (points):
-  title — total points from the NewRecruit JSON — NewRecruit link. Usage: {{< armylists >}} on an army's _index.md */ -}}
+{{- /* The army lists of this section (page bundles under lists/), sorted by weight (points):
+  title — total points from the NewRecruit JSON — NewRecruit link.
+  {{< armylists >}} lists the bundles without a `group` param; {{< armylists group="escalation-league" >}}
+  lists those with that group. Usage: on an army's _index.md */ -}}
+{{- $group := .Get "group" | default "" -}}
 {{- $lists := slice -}}
 {{- range .Page.RegularPages.ByWeight -}}
-  {{- if strings.Contains .File.Dir "/lists/" }}{{ $lists = $lists | append . }}{{ end -}}
+  {{- if and (strings.Contains .File.Dir "/lists/") (eq (.Params.group | default "") $group) }}{{ $lists = $lists | append . }}{{ end -}}
 {{- end -}}
 <ul class="armylists">
 {{- range $lists }}

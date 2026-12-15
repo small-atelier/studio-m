@@ -1,7 +1,8 @@
 ---
-title: "1500p — Escalation (Destroyer Cult variant)"
+title: "1500p — December, Destroyer Cult variant"
 date: 2026-12-13
 weight: 1500
+group: "escalation-league"
 showPrint: false
 showDate: false
 showReadingTime: false

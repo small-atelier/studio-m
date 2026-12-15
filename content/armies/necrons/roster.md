@@ -8,7 +8,7 @@ Built for the [Mythos 40K escalation league](/) — starts at 750p (Incursion) i
 
 Wishlist points/sizes are from the current [Munitorum Field Manual](https://mfm.warhammer-community.com/en/necrons) — check [Wahapedia](https://wahapedia.ru/wh40k11ed/factions/necrons/) or the official [Necrons Faction Pack](https://assets.warhammer-community.com/eng_09-06_warhammer40000_faction_pack_necrons-qodfthk7tt-bzeqy07okc.pdf) for full datasheet/detachment rules per unit.
 
-Playable list sketches by points bracket live on the [40k Army List](army-40k) page.
+Playable lists live under [Army Building](../#army-building) on the Necrons page.
 
 ## Owned — Painted & Battle Ready
 
@@ -42,7 +42,7 @@ Everything below assumed unpainted for now since it's freshly pooled from three 
 
 ## Wishlist
 
-Actual shopping list, grouped by which [40k Army List](army-40k) bracket needs it.
+Actual shopping list, grouped by which [army list](../#army-building) points size needs it.
 
 
 ### For 1000p
