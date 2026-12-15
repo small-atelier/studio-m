@@ -70,6 +70,19 @@ new-printable:
 	$(IMAGE) \
 	new content/printables/$(name)/index.md
 
+## Create new army list bundle; then drop the NewRecruit JSON export into the folder
+## Example: make new-list army=necrons name=1500p
+new-list:
+	@if [ -z "$(army)" ] || [ -z "$(name)" ]; then \
+		echo "Error: You must specify army and name, e.g. make new-list army=necrons name=1500p"; \
+		exit 1; \
+	fi
+	docker run --rm \
+	-v $(PWD):$(SITE) \
+	-w $(SITE) \
+	$(IMAGE) \
+	new --kind armylist content/armies/$(army)/lists/$(name)/index.md
+
 ## Create new army section (with gallery folder)
 ## Example: make new-army name=ork-killteam
 new-army:
@@ -102,6 +115,7 @@ help:
 	@echo "Content creation:"
 	@echo "make new-army name=my-army"
 	@echo "make new-printable name=my-printable"
+	@echo "make new-list army=necrons name=1500p"
 	@echo ""
 
 # batch add initial backlog of armies ...
