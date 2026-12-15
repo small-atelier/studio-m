@@ -26,7 +26,7 @@ see the [Roster](roster/) for what's owned.
 
 ## Army Building
 
-Warhammer 40,000 (11th Edition) lists. Each one prints as unit cards. Every list uses owned models only (see the [Roster](roster/)); no Enhancements taken.
+Warhammer 40,000 (11th Edition) lists. Each one prints as unit cards. Every list uses owned models only (see the [Roster](roster/)).
 
 {{< armylists >}}
 
