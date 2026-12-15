@@ -146,7 +146,7 @@ State: `sprue` · `built` · `painted` · `?` = not checked. Shelf counts marked
 | Ultramarines standard bearer (metal, caped) | 1 | painted | UM (keep) |
 | Ultramarines Scouts | 5 | painted | UM (keep) |
 | Ultramarines Land Raider | 1 | painted | DA |
-| Ultramarines Rhinos | 2 | painted | spare |
+| Ultramarines Rhinos | 2 | painted | UM (keep) |
 | Ultramarines Land Speeder (old kit) | 1 | painted | DA (convert, as Land Speeder) |
 | Primaris characters, unpainted (banner Ancient, Captain/Lieutenant types, haloed Terminator) — Indomitus/Leviathan characters above | ~5–6 | built | per box row |
 | Dark Angels Tactical Marines, 32mm — 21 bolters, auspex, 2 Sergeants, 5 heavy/special weapon models swapped to bolters | 29 | painted | DA (as Intercessors) |

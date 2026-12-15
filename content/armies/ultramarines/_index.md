@@ -7,14 +7,20 @@ tags: []
 ---
 
 ## Overview
-Vanilla Gladius-style combined arms — no chapter-specific gimmick, just a solid Intercessor /
-Hellblaster / armour core. Nothing built yet; see the [40k Army List](army-40k/) for the planned
-progression from Captain up to Roboute Guilliman at 3000p.
-
-## Army Building
-- [Roster](roster/) — owned, assembled, and wishlist models
-- [40k Army List](army-40k/) — list sketches by points bracket
+The painted Ultramarines kept from the old collection as a heritage set: Firstborn Tactical Marines, metal
+characters, Scouts and two Rhinos. See the [Roster](roster/) for what's owned.
 
 ## Photos
 
 {{< carousel images="gallery/*" aspectRatio="21-9" interval="2500" >}}
+
+## Reference
+- [Core rules (play reference)](/reference/40k-play-reference.html)
+- [Wahapedia — Space Marines (11th Edition)](https://wahapedia.ru/wh40k11ed/factions/space-marines/)
+- [Munitorum Field Manual — Space Marines (official points)](https://mfm.warhammer-community.com/en/space-marines)
+
+## Army Building
+
+Warhammer 40,000 (11th Edition). The heritage set plays as one small list, printable as unit cards.
+
+{{< armylists >}}
