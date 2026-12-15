@@ -1,0 +1,4 @@
+{{- /* Points cost of a selection including everything under it. */ -}}
+{{- $p := partial "armylist/pts.html" . -}}
+{{- range .selections }}{{ $p = add $p (partial "armylist/total-pts.html" .) }}{{ end -}}
+{{- return $p -}}

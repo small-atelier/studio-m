@@ -1,0 +1,67 @@
+{{- /* Collect one card's data into scratch .s: stats, weapons, abilities, rules, tags.
+  Context: dict "sel" (selection) "member" (top-level unit or character) "s" (scratch) "multi" (bool).
+  Roster numbers are totals already (10 warriors -> 10 gauss reapers), never multiplied. */ -}}
+{{- $sel := .sel -}}{{- $s := .s -}}{{- $member := .member -}}
+{{- $n := $sel.number | default 1 -}}
+{{- if eq $sel.name "Warlord" }}{{ $s.Add "tags" (slice "Warlord") }}{{ end -}}
+{{- $selPts := partial "armylist/pts.html" $sel -}}
+{{- range $sel.profiles -}}
+  {{- $p := . -}}
+  {{- $cs := newScratch -}}{{- $cs.Set "c" dict -}}
+  {{- range $p.characteristics }}{{ $cs.SetInMap "c" .name (index . "$text" | default "") }}{{ end -}}
+  {{- $c := $cs.Get "c" -}}
+  {{- $t := $p.typeName -}}
+  {{- if eq $t "Unit" -}}
+    {{- if not (index ($s.Get "statSeen") $p.name) -}}
+      {{- $s.SetInMap "statSeen" $p.name true -}}
+      {{- $s.Add "stats" (slice (dict "name" $p.name "c" $c)) -}}
+    {{- end -}}
+  {{- else if eq $t "Abilities" -}}
+    {{- if not (and $.multi (in (slice "Leader" "Support") $p.name)) -}}
+      {{- if not (index ($s.Get "abilities") $p.name) -}}
+        {{- $s.SetInMap "abilities" $p.name (dict "owner" $member.name "desc" (index $c "Description")) -}}
+        {{- $s.Add "akeys" (slice $p.name) -}}
+      {{- end -}}
+      {{- if and (gt $selPts 0) (ne $sel.id $member.id) -}}
+        {{- $s.Add "tags" (slice (printf "%s +%v" $p.name $selPts)) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- else if in (slice "Ranged Weapons" "Melee Weapons") $t -}}
+    {{- $key := printf "%s|%s|%s" $t $p.name $member.name -}}
+    {{- $prev := index ($s.Get "weapons") $key -}}
+    {{- if not $prev }}{{ $s.Add "wkeys" (slice $key) }}{{ end -}}
+    {{- $count := add (cond (ne $prev nil) (index $prev "count") 0) $n -}}
+    {{- $s.SetInMap "weapons" $key (dict "type" $t "name" $p.name "owner" $member.name "count" $count "c" $c) -}}
+  {{- else -}}
+    {{- /* faction-specific profile types (Transport, Crimson King, Rituals...) */ -}}
+    {{- $desc := "" -}}
+    {{- if eq (len $p.characteristics) 1 -}}
+      {{- $desc = index (index $p.characteristics 0) "$text" -}}
+    {{- else -}}
+      {{- $lines := slice -}}
+      {{- range $p.characteristics -}}
+        {{- $v := index . "$text" | default "" -}}
+        {{- if or (strings.Contains $v "\n") (hasPrefix $v "- ") -}}
+          {{- $lines = $lines | append (printf "- **%s:**\n%s" .name (replaceRE "(?m)^" "  " $v)) -}}
+        {{- else -}}
+          {{- $lines = $lines | append (printf "- **%s:** %s" .name $v) -}}
+        {{- end -}}
+      {{- end -}}
+      {{- $desc = delimit $lines "\n" -}}
+    {{- end -}}
+    {{- $label := cond (in (slice $t $member.name) $p.name) $t (printf "%s · %s" $p.name $t) -}}
+    {{- if not (index ($s.Get "abilities") $label) -}}
+      {{- $s.SetInMap "abilities" $label (dict "owner" $member.name "desc" $desc) -}}
+      {{- $s.Add "akeys" (slice $label) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- range $sel.rules -}}
+  {{- if not (index ($s.Get "ruleSeen") .name) -}}
+    {{- $s.SetInMap "ruleSeen" .name true -}}
+    {{- $s.Add "rules" (slice .name) -}}
+  {{- end -}}
+{{- end -}}
+{{- range $sel.selections -}}
+  {{- $_ := partial "armylist/walk.html" (dict "sel" . "member" $member "s" $s "multi" $.multi) -}}
+{{- end -}}

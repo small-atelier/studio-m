@@ -1,0 +1,123 @@
+{{- /* Printable unit cards for one NewRecruit roster (the export's "roster" object).
+  One card per unit; Leader/Support characters merge into the card of the unit they join;
+  identical cards (points aside) print once as ×N. */ -}}
+{{- $sels := slice -}}
+{{- range .forces }}{{ $sels = $sels | append .selections }}{{ end -}}
+{{- $units := where $sels "type" "in" (slice "unit" "model") -}}
+
+{{- /* leader/support attachments: character -> the unit it joins */ -}}
+{{- $ids := newScratch -}}
+{{- range $units }}{{ $ids.Set .id true }}{{ end -}}
+{{- $att := newScratch -}}
+{{- range $units -}}
+  {{- $u := . -}}
+  {{- range .associations -}}
+    {{- if and (eq .type "outgoing") ($ids.Get .to) -}}
+      {{- $att.Add .to (slice $u) -}}
+      {{- $att.Set (printf "attached:%s" $u.id) true -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- /* collect each card */ -}}
+{{- $cards := slice -}}
+{{- $ruleCount := newScratch -}}
+{{- range $units -}}
+  {{- if not ($att.Get (printf "attached:%s" .id)) -}}
+    {{- $members := slice . -}}
+    {{- with $att.Get .id }}{{ $members = $members | append . }}{{ end -}}
+    {{- $multi := gt (len $members) 1 -}}
+    {{- $s := newScratch -}}
+    {{- range slice "statSeen" "abilities" "weapons" "ruleSeen" }}{{ $s.Set . dict }}{{ end -}}
+    {{- range slice "stats" "akeys" "wkeys" "rules" "tags" }}{{ $s.Set . slice }}{{ end -}}
+    {{- range $members -}}
+      {{- $_ := partial "armylist/walk.html" (dict "sel" . "member" . "s" $s "multi" $multi) -}}
+    {{- end -}}
+    {{- $weapons := slice -}}
+    {{- range $s.Get "wkeys" }}{{ $weapons = $weapons | append (index ($s.Get "weapons") .) }}{{ end -}}
+    {{- $abilities := slice -}}
+    {{- range $s.Get "akeys" -}}
+      {{- $a := index ($s.Get "abilities") . -}}
+      {{- $abilities = $abilities | append (dict "name" . "owner" $a.owner "desc" $a.desc) -}}
+    {{- end -}}
+    {{- $points := 0 -}}
+    {{- range $members }}{{ $points = add $points (partial "armylist/total-pts.html" .) }}{{ end -}}
+    {{- range $s.Get "rules" }}{{ $ruleCount.Add . 1 }}{{ end -}}
+    {{- $cards = $cards | append (dict
+        "members" $members "multi" $multi "points" $points
+        "stats" ($s.Get "stats") "weapons" $weapons "abilities" $abilities
+        "rules" ($s.Get "rules") "tags" ($s.Get "tags")) -}}
+  {{- end -}}
+{{- end -}}
+
+{{- /* rules on every card are army/detachment-wide: left off the cards */ -}}
+{{- $skip := slice -}}
+{{- range $name, $n := $ruleCount.Values }}{{ if eq $n (len $cards) }}{{ $skip = $skip | append $name }}{{ end }}{{ end -}}
+
+{{- /* group identical cards */ -}}
+{{- $groups := newScratch -}}
+{{- $keys := slice -}}
+{{- range $cards -}}
+  {{- $key := partial "armylist/card.html" (dict "card" . "skip" $skip "pts" slice) | string -}}
+  {{- if not ($groups.Get $key) }}{{ $keys = $keys | append $key }}{{ $groups.Set $key (dict "card" . "pts" slice) }}{{ end -}}
+  {{- $g := $groups.Get $key -}}
+  {{- $groups.Set $key (dict "card" $g.card "pts" ($g.pts | append .points)) -}}
+{{- end -}}
+
+<div class="armylist">
+<style>
+@page { size: A4 portrait; margin: 8mm; }
+.armylist { font: 8.5pt/1.3 "Helvetica Neue", Arial, sans-serif; }
+.armylist .card { border: 1px solid currentColor; padding: 1.5mm 2mm; margin: 0 0 2mm; break-inside: avoid; }
+.armylist .card header { display: flex; justify-content: space-between; align-items: baseline;
+  border-bottom: 1.5px solid currentColor; padding-bottom: 1mm; }
+.armylist h2 { font-size: 10.5pt; margin: 0; text-transform: uppercase; letter-spacing: .02em; }
+.armylist .pts { font-weight: bold; font-size: 10pt; white-space: nowrap; }
+.armylist .meta { font-size: 7.5pt; margin-top: .8mm; }
+.armylist table { width: 100%; border-collapse: collapse; margin: 1mm 0 0; font-size: inherit; }
+.armylist th, .armylist td { padding: .3mm 1.2mm; text-align: center; white-space: nowrap; border: 0; }
+.armylist th { font-size: 7pt; font-weight: bold; border-bottom: .5px solid currentColor; }
+.armylist td { border-bottom: .3px solid rgba(128,128,128,.6); }
+.armylist th.name, .armylist td.name { text-align: left; width: 99%; }
+.armylist .stats td { font-weight: bold; font-size: 9pt; }
+.armylist .stats td.name { font-weight: normal; font-size: 8.5pt; }
+.armylist .weapons .sub th { padding-top: .6mm; }
+.armylist td.kws, .armylist th.kws { text-align: left; white-space: normal; min-width: 30mm; font-size: 7.5pt; }
+.armylist .owner { font-size: 6.5pt; opacity: .75; font-weight: normal; }
+.armylist .abilities { margin-top: 1mm; columns: 2; column-gap: 4mm; }
+.armylist .ability { break-inside: avoid; margin-bottom: 1mm; }
+.armylist .ability h3 { font-size: 8pt; margin: 0; }
+.armylist .ability p, .armylist .ability ul { margin: 0; }
+.armylist .ability ul { padding-left: 3.5mm; }
+.armylist .ability li { margin: 0; padding: 0; }
+.armylist .kw { font-variant: small-caps; font-weight: bold; }
+/* undo the theme's article typography (line-height, list and table spacing) inside the cards */
+.armylist table, .armylist th, .armylist td, .armylist ul, .armylist li, .armylist p { line-height: 1.25; }
+.armylist ul { margin: 0; } .armylist li::marker { font-size: .8em; }
+.armylist h2, .armylist h3 { line-height: 1.25; }
+.armylist footer { margin-top: 1.2mm; padding-top: .8mm; border-top: .5px solid currentColor; font-size: 7pt; }
+/* the site print CSS (custom.css, built for recipes) zeroes div/section spacing and boxes every
+   table cell with !important; the cards restore their own layout with more specific selectors */
+@media print {
+  .armylist, .armylist * { color: #000 !important; }
+  .armylist .card { border: 1px solid #000 !important; padding: 1.5mm 2mm !important; margin: 0 0 2mm !important; }
+  .armylist .card header { padding: 0 0 1mm !important; border-bottom: 1.5px solid #000 !important; }
+  .armylist .meta { margin: .8mm 0 0 !important; }
+  .armylist table { width: 100% !important; font-size: inherit !important; margin: 1mm 0 0 !important; }
+  .armylist th, .armylist td { border: 0 !important; padding: .3mm 1.2mm !important; }
+  .armylist th { border-bottom: .5px solid #000 !important; }
+  .armylist td { border-bottom: .3px solid #999 !important; }
+  .armylist h2 { font-size: 10.5pt !important; margin: 0 !important; }
+  .armylist h3 { font-size: 8pt !important; margin: 0 !important; }
+  .armylist p, .armylist ul { margin: 0 !important; }
+  .armylist ul { padding-left: 3.5mm !important; }
+  .armylist .abilities { margin: 1mm 0 0 !important; }
+  .armylist .ability { margin: 0 0 1mm !important; }
+  .armylist footer { margin: 1.2mm 0 0 !important; padding: .8mm 0 0 !important; border-top: .5px solid #000 !important; }
+}
+</style>
+{{- range $keys -}}
+  {{- $g := $groups.Get . -}}
+  {{ partial "armylist/card.html" (dict "card" $g.card "skip" $skip "pts" $g.pts) }}
+{{- end }}
+</div>

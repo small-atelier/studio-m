@@ -1,0 +1,8 @@
+{{- /* NewRecruit description markdown -> HTML. ^^Keyword^^ markers (with bold markers in any,
+  sometimes unbalanced, arrangement) become small-caps spans; a placeholder carries them through
+  markdownify, which escapes raw HTML on this site. */ -}}
+{{- $s := . | default "" -}}
+{{- $s = replaceRE `(?:\*\*)?\^\^(?:\*\*)?(.+?)(?:\*\*)?\^\^(?:\*\*)?` "⟦$1⟧" $s -}}
+{{- $s = $s | markdownify | string -}}
+{{- $s = replaceRE `⟦(.+?)⟧` `<span class="kw">$1</span>` $s -}}
+{{- return ($s | safeHTML) -}}

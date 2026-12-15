@@ -1,0 +1,22 @@
+{{- /* Unit cards for the NewRecruit roster export in this page's bundle (any *.json), preceded by a link
+  bar (NewRecruit list from the `newrecruit` param, core rules for 40K lists, print / save as PDF). In print
+  only the cards show: intro text, link bar and site chrome are hidden.
+  Usage: {{< armylist >}} at the end of a list page. */ -}}
+{{- $page := .Page -}}
+{{- $roster := dict -}}
+{{- with $page.Resources.GetMatch "*.json" }}{{ $roster = (transform.Unmarshal .).roster }}{{ end -}}
+<div class="armylist-links">
+{{- with $page.Params.newrecruit }}<a href="{{ . }}">NewRecruit list</a> · {{ end -}}
+{{- if strings.Contains ($roster.gameSystemName | default "") "40,000" }}<a href="{{ "reference/40k-play-reference.html" | relURL }}">Core rules</a> · {{ end -}}
+<a href="#" onclick="window.print(); return false;"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg> Print / save as PDF</a>
+</div>
+<style>
+.armylist-links { font-size: .85rem; margin: 1.5rem 0 1rem; }
+.armylist-links a { display: inline-flex; align-items: center; gap: 4px; }
+@media print { .article-content > :not(.armylist) { display: none !important; } }
+</style>
+{{- if $roster }}
+{{ partial "armylist/cards.html" $roster }}
+{{- else }}
+<p class="armylist-missing"><em>NewRecruit export missing: drop the list's JSON export into this page's folder.</em></p>
+{{- end }}

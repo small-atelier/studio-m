@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>40K 11th Edition — play reference</title>
+<style>
+@page { size: A4 landscape; margin: 8mm; }
+* { box-sizing: border-box; }
+body { font: 8pt/1.25 "Helvetica Neue", Arial, sans-serif; color: #000; margin: 0; }
+.page { margin-bottom: 4mm; }
+.grid, table.turn tr, .box, .foot { break-inside: avoid; }
+.top, h2 { break-after: avoid; }
+.top { display: flex; justify-content: space-between; align-items: baseline;
+  border-bottom: 1.5px solid #000; padding-bottom: 1mm; margin-bottom: 2.5mm; }
+h1 { font-size: 13pt; margin: 0; font-variant: small-caps; letter-spacing: .03em; }
+.top span { font-size: 8pt; }
+h2 { font-size: 10pt; margin: 2.5mm 0 1.5mm; font-variant: small-caps; letter-spacing: .03em; }
+h2 small, h3 small { font-weight: normal; font-size: 6.5pt; font-variant: normal; margin-left: 1.5mm; }
+h2 em { font-weight: normal; font-size: 7.5pt; font-variant: normal; margin-left: 3mm; }
+h3 { font-size: 9pt; margin: 0 0 1mm; font-variant: small-caps; letter-spacing: .02em;
+  border-bottom: .5px solid #000; padding-bottom: .5mm; }
+.box { border: .8px solid #000; padding: 1.5mm 2mm; break-inside: avoid; }
+.box p { margin: 0 0 1mm; }
+.box p:last-child { margin-bottom: 0; }
+.grid { display: grid; gap: 2.5mm; margin-bottom: 2.5mm; }
+.g2 { grid-template-columns: 1fr 1fr; } .g3 { grid-template-columns: repeat(3, 1fr); }
+.g4 { grid-template-columns: repeat(4, 1fr); }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; vertical-align: top; padding: .4mm 1.5mm .4mm 0; }
+th { font-size: 7pt; border-bottom: .5px solid #000; }
+td { border-bottom: .3px solid #aaa; }
+tr:last-child td { border-bottom: none; }
+.r { text-align: right; }
+.note { font-size: 7.5pt; }
+.foot { font-size: 7.5pt; margin-top: 2mm; }
+ol.n { margin: 0; padding-left: 4mm; } ol.n li { margin-bottom: .8mm; }
+ul.c { margin: 0 0 1mm; padding-left: 4mm; }
+.ex { border: .5px dashed #000; padding: 1mm 1.5mm; margin: 1mm 0; font-size: 7.5pt; }
+
+/* turn order */
+.round { display: flex; gap: 1.5mm; align-items: center; margin-bottom: 2.5mm; font-size: 8pt; }
+.round b { font-variant: small-caps; font-size: 9.5pt; margin-right: 2mm; }
+.round span { border: .8px solid #000; padding: .5mm 2mm; }
+.round span.on { background: none; border-width: 1.6px; font-weight: bold; }
+table.turn > tbody > tr > td { border-bottom: 1px solid #000; padding: 1.3mm 2mm 1.3mm 0; }
+table.turn td.ph { width: 30mm; border-right: 1.5px solid #000; padding-left: 0; }
+table.turn td.ph b { display: block; font-size: 10.5pt; font-variant: small-caps; }
+table.turn td.ph span { font-size: 7pt; }
+table.turn td.st { padding-left: 2.5mm; }
+table.steps td { border: none; padding: .2mm 2mm .2mm 0; }
+table.steps td:first-child { width: 28mm; font-weight: bold; white-space: nowrap; }
+.opts { display: grid; grid-template-columns: 1fr 1fr; gap: 0 5mm; }
+</style></head><body>
+
+<!-- 1. TURN ORDER -->
+<section class="page">
+<div class="top"><h1>Turn order</h1><span>40K 11th Edition</span></div>
+<div class="round"><b>Battle round</b><span>Start of battle round</span>→<span class="on">First player’s turn</span>→<span class="on">Second player’s turn</span>→<span>End of battle round: rules, then scoring</span></div>
+<table class="turn"><tbody>
+<tr><td class="ph"><b>Start of turn</b><span>SOT</span></td><td class="st">Resolve anything that says “at the start of the turn”.</td></tr>
+<tr><td class="ph"><b>1 Command</b><span>CMD · 08.00</span></td><td class="st"><table class="steps">
+  <tr><td>Gain CP</td><td>Both players get 1 CP.</td></tr>
+  <tr><td>Battle-shock</td><td>Test each of your units that is battle-shocked OR at half strength or less. Roll 2D6: equal to or more than Ld passes. Pass = no longer battle-shocked. Fail = battle-shocked. Max one test per unit.</td></tr>
+  <tr><td>Command abilities</td><td>Use any “in the Command phase” abilities.</td></tr>
+  <tr><td>End</td><td>Rules first, then check the mission and score.</td></tr></table></td></tr>
+<tr><td class="ph"><b>2 Movement</b><span>MOV · 09.00</span></td><td class="st"><table class="steps">
+  <tr><td>Move units</td><td>Pick units one at a time. Every unit must pick one, reserves included:
+    <div class="opts"><span><b>Stay still:</b> no move.</span><span><b>Normal:</b> up to M, end out of combat.</span>
+    <span><b>Advance:</b> up to M + D6. No charge or actions, Assault guns only.</span><span><b>Fall back:</b> up to M out of combat. No shooting, charging or actions.</span>
+    <span><b>Disembark:</b> get out of a transport.</span><span><b>Ingress:</b> arrive from reserves (round 2+).</span></div></td></tr>
+  <tr><td>End</td><td>Opponent’s reactions happen here.</td></tr></table></td></tr>
+<tr><td class="ph"><b>3 Shooting</b><span>SHT · 10.00</span></td><td class="st"><table class="steps">
+  <tr><td>Shoot</td><td>Pick one unit, pick its shooting type, resolve ALL its attacks, then pick the next.
+    <div class="opts"><span><b>Normal:</b> not in combat, didn’t advance.</span><span><b>Assault:</b> advanced. Assault weapons only.</span>
+    <span><b>Close-quarters:</b> in combat. Close-quarters weapons at who you’re fighting (monsters/vehicles: −1 to hit with other guns).</span><span><b>Indirect:</b> didn’t advance. Can hit what it can’t see, target gets cover, 1 to 5 miss.</span></div></td></tr>
+  <tr><td>After shooting</td><td>That unit can’t start an action this phase. Details: <i>Shooting and fighting</i>. Attack steps: <i>Attacking</i>.</td></tr></table></td></tr>
+<tr><td class="ph"><b>4 Charge</b><span>CRG · 11.00</span></td><td class="st"><table class="steps">
+  <tr><td>1. Declare</td><td>Unit within 12" of an enemy, not in combat, didn’t advance or fall back.</td></tr>
+  <tr><td>2. Roll 2D6</td><td>That’s the max distance. A 2 always fails.</td></tr>
+  <tr><td>3. Pick targets</td><td>Enemy units within 12" AND within the roll. Picked after rolling.</td></tr>
+  <tr><td>4. Move</td><td>Every model ends closer to a target. Must end in combat with ALL targets and no other enemy. Can’t? No move.</td></tr>
+  <tr><td>Success</td><td>The unit has Fights First until the end of the turn.</td></tr></table></td></tr>
+<tr><td class="ph"><b>5 Fight</b><span>FGT · 12.00</span></td><td class="st"><table class="steps">
+  <tr><td>1. Pile in</td><td>Everyone, active player first. Up to 3" toward enemies. Optional.</td></tr>
+  <tr><td>2. Fight</td><td>Fights First units (all chargers) take turns, active player first. Then everyone else takes turns. Units no longer in combat do an overrun (pile in again, then attack).</td></tr>
+  <tr><td>3. Consolidate</td><td>Everyone, active player first. Up to 3". Stay in the fight, jump into a new fight, or grab an objective. Optional.</td></tr>
+  <tr><td>Details</td><td><i>Shooting and fighting</i>.</td></tr></table></td></tr>
+<tr><td class="ph"><b>End of turn</b><span>EOT</span></td><td class="st"><table class="steps">
+  <tr><td>Coherency</td><td>Any unit not together (2" to one model, 9" to all)? Remove models until it is. Not “destroyed”.</td></tr>
+  <tr><td>Then</td><td>Rules first, then check the mission and score.</td></tr></table></td></tr>
+</tbody></table>
+<p class="foot">Check objective control at the end of each phase and turn. Whoever owns the unit moving, shooting or fighting counts as the active player.</p>
+</section>
+
+<!-- 2. MOVING, OBJECTIVES, RESERVES -->
+<section class="page">
+<div class="top"><h1>Moving, objectives, reserves and transports</h1><span>40K 11th Edition</span></div>
+<div class="grid g4">
+<div class="box"><h3>Moving <small>09.05–09.07</small></h3>
+<p>A unit that falls back while battle-shocked makes a <b>Desperate Escape</b>: hazard roll per model, it can move through enemies, then it takes a battle-shock roll if it wasn’t already battle-shocked. Otherwise it’s an Ordered Retreat.</p>
+<p><b>Monsters/Vehicles</b> can move through models (not enemy monsters/vehicles) on a normal or advance move.</p></div>
+<div class="box"><h3>Battle-shock <small>08.03</small></h3>
+<p>In your Command phase, test every unit that is battle-shocked or at half strength or less. Roll 2D6; matching or beating its Ld (e.g. 7+) passes.</p>
+<p><b>While battle-shocked</b></p>
+<ul class="c"><li>OC becomes “–” (can’t hold objectives).</li><li>Your stratagems can’t target it.</li><li>Can’t start or finish actions.</li><li>Falling back = Desperate Escape.</li></ul></div>
+<div class="box"><h3>Objectives and actions <small>14.00, 16.01</small></h3>
+<p><b>In range:</b> within 3" across and 5" up of a marker. Terrain objective: inside that terrain area.</p>
+<p><b>Control:</b> at the end of every phase and turn, add up the OC of your models in range. Most wins. Tie = nobody.</p>
+<p><b>Secured:</b> stays yours until they have more OC at the end of a phase.</p>
+<p><b>Actions can’t start if:</b> battle-shocked, OC 0, in combat, advanced or fell back, or already started one this turn.</p>
+<p><b>After starting:</b> no shooting or charging this turn. Moving (except pile in or consolidate) cancels it.</p></div>
+<div class="box"><h3>Unit coherency <small>03.03</small></h3>
+<p><b>2"</b> each model within 2" of at least one other model in its unit, AND <b>9"</b> within 9" of every other model.</p>
+<p><b>Moving:</b> every move (including pile in and consolidate) must end with the unit together.</p>
+<p><b>Broken at end of turn?</b> Remove models until it’s together. These don’t count as “destroyed” (no death triggers).</p></div>
+</div>
+<div class="grid g2">
+<div class="box"><h3>Reserves and deep strike <small>20.00, 24.09</small></h3>
+<p>Up to half your points can start in strategic reserves.</p>
+<p>From round 2 they arrive with an <b>Ingress move</b>: within 6" of a battlefield edge and more than 8" from enemies. Before round 3, not in the enemy deployment zone.</p>
+<p><b>Deep Strike</b> units can instead go anywhere more than 8" from enemies.</p>
+<p>Once a unit arrives it can’t move again until the next Charge phase, but it can still charge.</p>
+<p><b>Anything not on the table by the end of round 3 is destroyed</b>, and so is anything still in reserves when the battle ends.</p></div>
+<div class="box"><h3>Transports <small>18.00</small></h3>
+<p><b>Start inside</b> if there’s room. Dedicated Transports must start with a unit inside, or they’re removed.</p>
+<p><b>Get in:</b> after a normal, advance or fall back move, if every model is within 3".</p>
+<p><b>Get out</b> (your Movement phase; transport didn’t advance or fall back; you didn’t get in this phase). Use the first that fits:</p>
+<table><tr><td><b>Rapid</b></td><td>Transport moved. Within 3". Can’t charge.</td></tr>
+<tr><td><b>Tactical</b></td><td>Transport stayed still or hasn’t moved yet. Within 3", then make a normal or advance move.</td></tr>
+<tr><td><b>Combat</b></td><td>Anything else. Within 6" (can be in combat with enemies the transport is fighting). Hazard roll per model, battle-shocked, can’t charge.</td></tr></table>
+<p><b>Transport destroyed:</b> everyone inside gets out, each model within 3" of the transport where possible (6" max). Hazard roll per model, battle-shocked, can’t charge.</p></div>
+</div>
+</section>
+
+<!-- 3. SHOOTING AND FIGHTING -->
+<section class="page">
+<div class="top"><h1>Shooting and fighting</h1><span>40K 11th Edition</span></div>
+<h2>Shooting phase <small>10.00</small><em>Each attack uses the steps in <i>Attacking</i>.</em></h2>
+<div class="grid g2">
+<div class="box"><h3>1 Pick a unit <small>10.02</small></h3>
+<p>Pick one unit, pick its shooting type, resolve ALL its attacks, then pick the next.</p>
+<p>Roll all the same attacks together (same BS/WS, S, AP, D and rules).</p>
+<p><b>After shooting:</b> that unit can’t start an action this phase.</p>
+<p>Shooting (even Overwatch) turns Hidden off this turn and next.</p></div>
+<div class="box"><h3>2 Type and target <small>10.04–10.07, 04.02</small></h3>
+<p>Shooting types: <i>Turn order</i>. Visible, hidden, cover and plunging fire: <i>Hiding, line of sight and terrain</i>.</p>
+<p><b>In combat?</b> Enemies in combat can’t be shot, except monsters and vehicles: −1 to hit, no [BLAST].</p>
+<p>Monsters and vehicles in combat can use other guns at −1 to hit.</p></div>
+</div>
+<div class="grid g4 note">
+<div class="box"><p><b>Before you roll: weapons.</b> Shooting: each model fires all its ranged weapons. Fighting: each model picks one melee weapon (plus [EXTRA ATTACKS] ones).</p></div>
+<div class="box"><p><b>Split fire.</b> Pick a target for each weapon. One unit can shoot several enemies, if each is visible to that model and in that weapon’s range.</p></div>
+<div class="box"><p><b>Random numbers.</b> A D6 attacks value is rolled when you attack. Random damage (D3, D6+1) is rolled per attack, after they pick the model.</p></div>
+<div class="box"><p><b>Two profiles?</b> A weapon with more than one profile (e.g. frag and krak) uses one of them: pick it when you choose weapons.</p></div>
+</div>
+<h2>Fight phase <small>12.00</small><em>The player whose turn it is always goes first.</em></h2>
+<div class="grid g3">
+<div class="box"><h3>1 Pile in <small>12.02</small></h3>
+<p><b>Up to 3", optional.</b></p>
+<p><b>Who:</b> units in combat, units that charged, units doing an overrun.</p>
+<p><b>Move toward:</b> who you’re fighting. Not in combat? Any enemy within 5".</p>
+<p>Models touching an enemy stay put. Others end closer, in combat if they can. Must end in combat, or you can’t pile in.</p></div>
+<div class="box"><h3>2 Fight <small>12.04</small></h3>
+<p><b>Every unit selected must fight.</b></p>
+<p><b>First:</b> units that fight first (all chargers). Take turns.</p>
+<p><b>Then:</b> everyone else. Take turns.</p>
+<p><b>Overrun:</b> not in combat any more (target died)? Pile in again, then attack. Anyone you touch can fight too.</p></div>
+<div class="box"><h3>3 Consolidate <small>12.07</small></h3>
+<p><b>Up to 3", optional.</b> Use the first one that fits. You can’t skip to a later one.</p>
+<ol class="n"><li><b>Stay in the fight</b> (still in combat). Touching models stay put.</li>
+<li><b>Jump into a new fight</b> (enemy within 3"). If they haven’t fought, they fight you right now.</li>
+<li><b>Grab an objective</b> (objective within 3", no enemy). End on it, not in combat.</li></ol></div>
+</div>
+<p class="foot">A unit is in combat when it’s within 2" of an enemy (5" up or down). Chargers have Fights First until the end of the turn. At the end of the phase, resolve rules first, then scoring.</p>
+</section>
+
+<!-- 4. ATTACKING -->
+<section class="page">
+<div class="top"><h1>Attacking</h1><span>40K 11th Edition</span></div>
+<p class="note" style="margin:0 0 2mm">Roll all the same attacks together (same BS/WS, S, AP, D and rules). Four steps, left to right.</p>
+<div class="grid g4">
+<div class="box"><h3>1 Hit <small>05.01</small></h3>
+<p><b>Attacker rolls.</b></p>
+<table><tr><td><b>1</b></td><td>Always a miss</td></tr>
+<tr><td><b>6</b></td><td>Crit hit. Still a hit, and can set off Sustained or Lethal Hits (crit lanes below)</td></tr>
+<tr><td><b>BS/WS+</b></td><td>Hit</td></tr></table>
+<p class="note"><b>Change the BS (number you need)</b></p>
+<table class="note"><tr><td>Target in cover</td><td class="r">BS 1 worse (3+ → 4+)</td></tr>
+<tr><td>You’re up high</td><td class="r">BS 1 better (3+ → 2+)</td></tr></table>
+<p class="note"><b>Change the dice roll</b></p>
+<table class="note"><tr><td>Heavy, moved 3" or less</td><td class="r">+1 to the roll</td></tr></table>
+<p class="note"><i>These are separate, so they stack. A BS change is not a −1 to the roll.</i></p>
+<p class="note"><b>Special</b></p>
+<table class="note"><tr><td>Psychic attack</td><td class="r">ignores both kinds</td></tr>
+<tr><td>Overwatch</td><td class="r">6s only</td></tr></table>
+<p class="note"><b>Indirect Fire:</b> target gets cover, no re-rolls, 1 to 5 miss. Only 1 to 3 miss if you didn’t move and a friend can see the target.</p></div>
+<div class="box"><h3>2 Wound <small>05.02</small></h3>
+<p><b>Attacker rolls.</b></p>
+<table><tr><th>Your strength vs their toughness</th><th class="r"></th></tr>
+<tr><td>Double or more</td><td class="r"><b>2+</b></td></tr>
+<tr><td>Bigger</td><td class="r"><b>3+</b></td></tr>
+<tr><td>Same</td><td class="r"><b>4+</b></td></tr>
+<tr><td>Smaller</td><td class="r"><b>5+</b></td></tr>
+<tr><td>Half or less</td><td class="r"><b>6+</b></td></tr></table>
+<p>A <b>1</b> always fails.</p>
+<p>A <b>6</b> is a crit wound. It can set off Devastating Wounds (crit lanes below).</p></div>
+<div class="box"><h3>3 Save <small>05.03</small></h3>
+<p><b>Defender rolls.</b></p>
+<ol class="n"><li><b>Split into groups.</b> Each character is its own group. Other models with the same wounds and saves share one.</li>
+<li><b>Pick the order groups get hit.</b> Groups with hurt models go first. Characters always go last.</li>
+<li><b>Roll all saves at once.</b> Sort them lowest to highest.</li></ol>
+<div class="ex"><b>Example: squad with a leader</b><table>
+<tr><td>1st</td><td>Troopers ×5</td><td class="r">1W · 4+</td></tr>
+<tr><td>2nd</td><td>Heavy gunner</td><td class="r">2W · 4+</td></tr>
+<tr><td>Last</td><td>Leader (character)</td><td class="r">4W · 3+ / 4++</td></tr></table>
+Hit with AP −1: vs the 4+ troopers, 1 to 4 fail and 5 or 6 save. The lowest dice kill troopers first. Gunner already hurt? It must go 1st.</div>
+<p class="note"><i>Roll even if some models can’t pass. Others in the unit might.</i></p></div>
+<div class="box"><h3>4 Damage <small>05.04</small></h3>
+<p><b>Lowest die first.</b> Each die goes to the first group. Pick a hurt model if there is one.</p>
+<table><tr><td>Rolled a 1</td><td class="r"><b>fails</b></td></tr>
+<tr><td>Meets the invuln (AP ignored)</td><td class="r"><b>safe</b></td></tr>
+<tr><td>Die minus AP meets the save</td><td class="r"><b>safe</b></td></tr>
+<tr><td>Anything else</td><td class="r"><b>fails</b></td></tr></table>
+<p>Fail = lose D wounds. Group dead? Next group.</p>
+<p><b>Mortal wounds:</b> after normal damage. 1 wound each, characters last.</p>
+<div class="ex"><b>Feel No Pain X+</b> <small>24.12</small><br>After a save fails, roll 1 D6 for each wound the model would lose. X or more = that wound is ignored. Works against mortal wounds too.<br><i>Example: a Damage 3 hit gets through, FNP 5+. Roll 3 dice: 2, 5, 6. Only 1 wound is lost.</i></div>
+<p class="note">Your worst dice land on your first group, so put the toughest group first if you get the choice.</p></div>
+</div>
+<h2>Crit lanes <small>24.10, 24.23, 24.36</small><em>An unmodified 6 can add hits or skip steps.</em></h2>
+<table class="box" style="display:table">
+<tr><th>Crit</th><th>Effect</th><th>Then</th></tr>
+<tr><td><b>6 to hit + Sustained Hits X</b></td><td>Adds X extra hits</td><td>Wound roll for every hit, extra hits too</td></tr>
+<tr><td><b>6 to hit + Lethal Hits</b></td><td>Auto-wounds: skips the wound roll</td><td>Straight to saves. Defender still rolls saves. (Optional: roll the wound anyway to try for a 6.)</td></tr>
+<tr><td><b>6 to wound + Devastating Wounds</b></td><td>Turns into mortal wounds: skips saves</td><td>Mortal wounds, done after normal damage</td></tr></table>
+<p class="foot">Re-rolls happen before modifiers, and no die is re-rolled twice. Re-rolling a roll of several dice added together (like a 2D6 charge) re-rolls all of them. Rules that reduce damage to 0 happen after saves. A hazard roll fails on a 1 or 2 and costs 1 mortal wound (3 for monsters and vehicles). Psychic attacks ignore every change to BS/WS and to the hit roll.</p>
+</section>
+
+<!-- 5. TERRAIN -->
+<section class="page">
+<div class="top"><h1>Hiding, line of sight and terrain</h1><span>40K 11th Edition</span></div>
+<div class="grid g3">
+<div class="box"><h3>Hidden <small>13.09</small> and cover <small>13.08</small></h3>
+<p><b>Hidden:</b> they can’t shoot you at all unless they’re close: <b>15"</b>, or <b>12"</b> if Gone to Ground (also behind a building or ruin wall).</p>
+<p><b>Cover:</b> they can shoot you, but their BS gets 1 worse (3+ becomes 4+).</p>
+<p><b>You are hidden if all are true</b></p>
+<ul class="c"><li>Infantry, Beasts or Swarm</li>
+<li>Inside a terrain area with walls, ruins or woods (craters alone don’t count)</li>
+<li>Your unit didn’t shoot this turn or last turn (turn 1 counts as not shot)</li></ul></div>
+<div class="box"><h3>Line of sight: check in order <small>06.01, 13.07</small></h3>
+<ol class="n"><li><b>Draw the line.</b> A thin line from any part of the shooter to any part of the target. Models in both units don’t block it.</li>
+<li><b>Blocking terrain.</b> You can’t see through a terrain area with walls, ruins or woods. You CAN see into or out of the one you’re standing in.</li>
+<li><b>Solid walls.</b> Buildings and ruins block sight through low doors, windows and holes (3" or lower).</li>
+<li><b>Hidden.</b> If the model is hidden, only enemies within 15" (12" if Gone to Ground) can see it.</li></ol>
+<p class="note"><b>Visible:</b> you can see any part of one model. Then the whole unit can be shot. <b>Fully visible:</b> you can see every part of it. Not fully visible can give cover.</p></div>
+<div class="box"><h3>Cover and tips <small>13.08</small></h3>
+<p><b>Cover</b> only if EVERY model is infantry/beast/swarm in terrain, or partly blocked by terrain. Ignores Cover cancels it, but not Stealth.</p>
+<p><b>Cover changes BS, not the roll.</b> It stacks with −1 to hit roll effects, so a 3+ shooter could need 5+.</p>
+<p>One model outside the terrain? The whole unit can be seen.</p>
+<p>Shooting (even Overwatch) turns Hidden off this turn and next.</p>
+<p>Measure from the hidden model to the shooter.</p>
+<p>Indirect Fire doesn’t need to see, so it can reach hidden units.</p></div>
+</div>
+<h2>Terrain types <small>13.02–13.05</small><em>A terrain area is the base or mat (or agreed footprint) the pieces sit on. One area can mix types.</em></h2>
+<table class="box" style="display:table; margin-bottom:2.5mm">
+<tr><th style="width:17%">Type</th><th style="width:30%">Moving</th><th style="width:28%">Seeing</th><th>Hiding</th></tr>
+<tr><td><b>Exposed</b><br><i class="note">Craters, razorwire, debris</i></td><td>Everyone moves through, up and over freely.</td><td>Doesn’t block sight.</td><td>An area with only exposed terrain does NOT let you hide.</td></tr>
+<tr><td><b>Light</b><br><i class="note">Barricades, low walls, statues</i></td><td>Everyone moves through, up and over freely.</td><td>Makes the area <b>obscuring</b>: can’t see through it, only into or out of it.</td><td>Infantry, Beasts, Swarms inside can be Hidden.</td></tr>
+<tr><td><b>Dense</b><br><i class="note">Buildings, ruins, containers, woods</i></td><td><b>Infantry, Beasts, Swarms, Mobile:</b> walk through walls. <b>Infantry, Beasts, Swarms:</b> can also climb through floors. <b>Everyone else:</b> only through sections 2" tall or less, otherwise climb over (and can’t end up top).</td><td>Obscuring, plus <b>Solid</b>: no seeing through doors, windows or gaps 3" or lower. Models can’t end a move poking through them either.</td><td>Infantry, Beasts, Swarms inside can be Hidden. Behind a dense wall = Gone to Ground (12").</td></tr></table>
+<div class="grid g3">
+<div class="box"><h3>Climbing <small>13.06</small></h3>
+<p>Stay within ½" of the terrain while going up or down. Distance up and down counts toward your move.</p>
+<p><b>Ending on an upper level:</b> only Infantry, Beasts, Swarms, Fly or Monsters, and the model must stand steady with no part of its base hanging over the edge.</p></div>
+<div class="box"><h3>Plunging fire <small>22.05</small></h3>
+<p>Shooting a visible unit that has a model on the ground? <b>BS 1 better</b> if either:</p>
+<ul class="c"><li>The shooter stands on terrain <b>3" or higher</b>.</li><li>The shooter is <b>Towering</b> and the target is within 12".</li></ul>
+<p><i>Doesn’t work for or against Aircraft.</i></p></div>
+<div class="box"><h3>Objectives are terrain <small>14.01</small></h3>
+<p>Objectives sit on terrain areas. Being <b>inside that area</b> = in range.</p>
+<p>No terrain there? Use a 40mm marker: in range within 3" across and 5" up.</p></div>
+</div>
+</section>
+</body></html>

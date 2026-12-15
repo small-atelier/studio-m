@@ -19,12 +19,18 @@ A growing Necron army focused on weathered metallics and desert basing.
 
 A very, very cool Necron Army.
 
+- [Roster](roster/) — owned, assembled, and wishlist models
+
 ## Paint Recipes / Techniques
 - [Basing](base/)
 - [Color schemes](paint/)
 
 ## Army Building
-- [Roster](roster/) — owned, assembled, and wishlist models
+
+**Reference:** [Core rules (play reference)](/reference/40k-play-reference.html) · [Wahapedia — Necrons (11th Edition)](https://wahapedia.ru/wh40k11ed/factions/necrons/) · [Munitorum Field Manual — Necrons (official points)](https://mfm.warhammer-community.com/en/necrons) · [Necrons Faction Pack (official detachment/datasheet rules)](https://assets.warhammer-community.com/eng_09-06_warhammer40000_faction_pack_necrons-qodfthk7tt-bzeqy07okc.pdf)
+
+{{< armylists >}}
+
 - [40k Army List](army-40k/) — list sketches by points bracket
 - [Escalation League](escalation-league/) — Mythos league schedule and per-round lists
 

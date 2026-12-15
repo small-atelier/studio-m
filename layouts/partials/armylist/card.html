@@ -1,0 +1,86 @@
+{{- /* One unit card. Context: dict "card" (collected by cards.html) "skip" (army-wide rule names)
+  "pts" (each copy's points; empty renders without points, used as the grouping key). */ -}}
+{{- $card := .card -}}{{- $pts := .pts -}}{{- $multi := $card.multi -}}
+{{- $members := $card.members -}}
+{{- $rev := slice -}}
+{{- range seq (sub (len $members) 1) 0 }}{{ $rev = $rev | append (index $members .) }}{{ end -}}
+
+{{- $names := slice -}}
+{{- range $rev }}{{ $names = $names | append .name }}{{ end -}}
+{{- $title := delimit $names " + " -}}
+{{- $ptsText := "" -}}
+{{- if gt (len $pts) 1 -}}
+  {{- $title = printf "%s ×%v" $title (len $pts) -}}
+  {{- if eq (len (uniq $pts)) 1 -}}
+    {{- $ptsText = printf "%v × %v pts" (len $pts) (index $pts 0) -}}
+  {{- else -}}
+    {{- $parts := slice }}{{ range $pts }}{{ $parts = $parts | append (string .) }}{{ end -}}
+    {{- $ptsText = printf "%s pts" (delimit $parts " + ") -}}
+  {{- end -}}
+{{- else if and (eq (len $pts) 1) (gt (index $pts 0) 0) -}}
+  {{- $ptsText = printf "%v pts" (index $pts 0) -}}
+{{- end -}}
+
+{{- /* model counts: "Necron Warriors ×10" for units of more than one model */ -}}
+{{- $meta := slice -}}
+{{- $sizes := slice -}}
+{{- range $rev -}}
+  {{- $m := .number | default 1 -}}
+  {{- if ne .type "model" -}}
+    {{- $sum := 0 -}}
+    {{- range .selections }}{{ if eq .type "model" }}{{ $sum = add $sum (.number | default 1) }}{{ end }}{{ end -}}
+    {{- if gt $sum 0 }}{{ $m = $sum }}{{ end -}}
+  {{- end -}}
+  {{- if gt $m 1 }}{{ $sizes = $sizes | append (printf "%s ×%v" .name $m) }}{{ end -}}
+{{- end -}}
+{{- with $sizes }}{{ $meta = $meta | append (delimit . " · ") }}{{ end -}}
+{{- $meta = $meta | append $card.tags -}}
+
+{{- /* rules line: unit-specific rules only (not army-wide, not attach rules, not weapon keywords) */ -}}
+{{- $wkw := slice -}}
+{{- range $card.weapons -}}
+  {{- range split (index .c "Keywords" | default "") "," -}}
+    {{- $wkw = $wkw | append (replaceRE `[\s\x{00a0}]+[\dD+]+$` "" (trim . " \u00a0")) -}}
+  {{- end -}}
+{{- end -}}
+{{- $shown := slice -}}
+{{- range $card.rules -}}
+  {{- if not (or (in $.skip .) (in (slice "Leader" "Support") .) (in $wkw .)) }}{{ $shown = $shown | append . }}{{ end -}}
+{{- end -}}
+{{- $kws := slice -}}
+{{- range $members -}}
+  {{- range .categories -}}
+    {{- if not (or (hasPrefix .name "Faction:") (eq .name "Configuration") (in $kws .name)) }}{{ $kws = $kws | append .name }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+
+<section class="card"><header><h2>{{ $title }}</h2>{{ with $ptsText }}<span class="pts">{{ . }}</span>{{ end }}</header>
+{{- with $meta }}<div class="meta">{{ delimit . " · " }}</div>{{ end }}
+{{- with $card.stats }}
+<table class="stats"><tr><th class="name"></th>{{ range slice "M" "T" "Sv" "W" "LD" "OC" "InSv" }}<th>{{ . }}</th>{{ end }}</tr>
+{{- range . }}{{ $c := .c }}<tr><td class="name">{{ .name }}</td>{{ range slice "M" "T" "Sv" "W" "LD" "OC" "InSv" }}<td>{{ index $c . | default "–" }}</td>{{ end }}</tr>{{ end }}
+</table>
+{{- end }}
+{{- with $card.weapons }}
+<table class="weapons">
+{{- range slice (slice "Ranged Weapons" "BS" "Ranged") (slice "Melee Weapons" "WS" "Melee") }}
+  {{- $type := index . 0 }}{{ $skill := index . 1 }}{{ $label := index . 2 -}}
+  {{- $rows := where $card.weapons "type" $type -}}
+  {{- with $rows }}
+<tr class="sub"><th class="name">{{ $label }}</th><th>Range</th><th>A</th><th>{{ $skill }}</th><th>S</th><th>AP</th><th>D</th><th class="kws">Keywords</th></tr>
+    {{- range . }}{{ $c := .c }}{{ $kw := index $c "Keywords" | default "" }}
+<tr><td class="name">{{ .name }}{{ if gt .count 1 }} ×{{ .count }}{{ end }}{{ if $multi }} <span class="owner">{{ .owner }}</span>{{ end }}</td><td>{{ index $c "Range" }}</td><td>{{ index $c "A" }}</td><td>{{ index $c $skill }}</td><td>{{ index $c "S" }}</td><td>{{ index $c "AP" }}</td><td>{{ index $c "D" }}</td><td class="kws">{{ if ne $kw "-" }}{{ $kw }}{{ end }}</td></tr>
+    {{- end }}
+  {{- end }}
+{{- end }}
+</table>
+{{- end }}
+{{- with $card.abilities }}
+<div class="abilities">
+{{- range . }}<div class="ability"><h3>{{ .name }}{{ if $multi }} <span class="owner">{{ .owner }}</span>{{ end }}</h3>{{ partial "armylist/md.html" .desc }}</div>{{ end }}
+</div>
+{{- end }}
+{{- if or $shown $kws }}
+<footer>{{ with $shown }}<b>Rules:</b> {{ delimit . ", " }}{{ end }}{{ if and $shown $kws }}<br>{{ end }}{{ with $kws }}<b>Keywords:</b> {{ delimit . ", " }}{{ end }}</footer>
+{{- end }}
+</section>

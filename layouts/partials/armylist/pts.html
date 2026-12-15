@@ -1,0 +1,4 @@
+{{- /* Points cost on this selection only (not its children). */ -}}
+{{- $p := 0 -}}
+{{- range .costs }}{{ if eq .name "pts" }}{{ $p = add $p .value }}{{ end }}{{ end -}}
+{{- return $p -}}

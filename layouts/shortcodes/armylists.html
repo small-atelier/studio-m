@@ -1,0 +1,20 @@
+{{- /* Every army list of this section (page bundles under lists/), sorted by weight (points):
+  title — total points from the NewRecruit JSON — NewRecruit link. Usage: {{< armylists >}} on an army's _index.md */ -}}
+{{- $lists := slice -}}
+{{- range .Page.RegularPages.ByWeight -}}
+  {{- if strings.Contains .File.Dir "/lists/" }}{{ $lists = $lists | append . }}{{ end -}}
+{{- end -}}
+<ul class="armylists">
+{{- range $lists }}
+<li><a href="{{ .RelPermalink }}">{{ .Title }}</a>
+  {{- with .Resources.GetMatch "*.json" -}}
+    {{- $total := 0 -}}
+    {{- range (transform.Unmarshal .).roster.costs }}{{ if eq .name "pts" }}{{ $total = .value }}{{ end }}{{ end -}}
+    {{- " — " }}{{ $total }} pts
+  {{- else -}}
+    {{- " — " }}<em>export missing</em>
+  {{- end -}}
+  {{- with .Params.newrecruit }} · <a href="{{ . }}">NewRecruit</a>{{ end -}}
+</li>
+{{- end }}
+</ul>
