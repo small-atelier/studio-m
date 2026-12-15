@@ -38,7 +38,7 @@ Unit names link out to their [Wahapedia](https://wahapedia.ru/wh40k11ed/factions
 
 ## Wishlist
 
-Actual shopping list, grouped by which [40k Army List](army-40k) bracket needs it. Points from the current [Munitorum Field Manual](https://mfm.warhammer-community.com/en/thousand-sons).
+Actual shopping list, grouped by which [army list](../#army-building) points size needs it. Points from the current [Munitorum Field Manual](https://mfm.warhammer-community.com/en/thousand-sons).
 
 ### For 1500p
 

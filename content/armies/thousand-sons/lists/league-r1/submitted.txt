@@ -1,0 +1,75 @@
++++++++++++++++++++++++++++++++++++++++++++++++
++ FACTION KEYWORD: Chaos - Thousand Sons
++ DETACHMENT: Rubricae Phalanx (All is Dust)
++ FORCE DISPOSITION: Take and Hold
++ TOTAL ARMY POINTS: 745pts
++
++ WARLORD: Char1: Ahriman
++ ENHANCEMENT: Arcane Thralls (Aura) (on Char2: Infernal Master)
++ NUMBER OF UNITS: 6
++ SECONDARY: - Assassination: 2 Characters
++++++++++++++++++++++++++++++++++++++++++++++++
+
+Attached Units
+Attached Unit 1
+
+Infernal Master (100 pts)
+• Attached as: Leader (Character)
+• 1x Fires of the Abyss
+• 1x Force weapon
+• 1x Inferno bolt pistol
+• Arcane Thralls (Aura) (+5 pts)
+
+Rubric Marines (190 pts)
+• Attached as: Bodyguard
+• 1x Aspiring Sorcerer
+    • 1x Force weapon
+    • 1x Malefic Curse
+    • 1x Warpflame pistol
+• 9x Rubric Marine
+    • 9x Close combat weapon
+    • 9x Warpflamer
+    • Icon of Flame
+
+CHARACTER
+
+Ahriman (100 pts)
+• 1x Black Staff of Ahriman
+• 1x Inferno bolt pistol
+• 1x Transmogrifying Blast
+• Warlord
+
+BATTLELINE
+
+Rubric Marines (100 pts)
+• 1x Aspiring Sorcerer
+    • 1x Force weapon
+    • 1x Malefic Curse
+    • 1x Inferno bolt pistol
+• 4x Rubric Marine
+    • 4x Close combat weapon
+    • 3x Inferno boltgun
+    • 1x Soulreaper cannon
+    • Icon of Flame
+
+OTHER DATASHEETS
+
+Scarab Occult Terminators (180 pts)
+• 1x Scarab Occult Sorcerer
+    • 1x Force weapon
+    • 1x Malefic Curse
+    • 1x Inferno combi-bolter
+• 4x Scarab Occult Terminator
+    • 3x Inferno combi-bolter
+    • 4x Prosperine khopesh
+    • 1x Hellfyre missile rack
+    • 1x Soulreaper cannon
+
+Tzaangors (75 pts)
+• 1x Twistbray
+    • 1x Tzaangor blades
+• 9x Tzaangor
+    • 9x Tzaangor blades
+    • Herd banner, Brayhorn
+
+Created with newrecruit.eu v35.71

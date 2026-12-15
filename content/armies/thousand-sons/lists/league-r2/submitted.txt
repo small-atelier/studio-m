@@ -1,0 +1,37 @@
++++++++++++++++++++++++++++++++++++++++++++++++
++ FACTION KEYWORD: Chaos - Thousand Sons
++ DETACHMENT: Changehost of Deceit (Infernal Pacts)
++ FORCE DISPOSITION: Reconnaissance
++ TOTAL ARMY POINTS: 990pts
++
++ WARLORD: Char1: Ahriman
++ ENHANCEMENT: Nethershriek Mind-eater (on Char2: Lord of Change)
++ NUMBER OF UNITS: 7
++ SECONDARY: - Bring It Down: (1x2) + (1x4) - Assassination: 2 Characters
++++++++++++++++++++++++++++++++++++++++++++++++
+
+Char1: 1x Ahriman (100 pts): Warlord, Black Staff of Ahriman, Inferno bolt pistol, Transmogrifying Blast
+Char2: 1x Lord of Change (330 pts): Bolt of Change, Staff of Tzeentch, Baleful sword
+Enhancement: Nethershriek Mind-eater (+10 pts)
+
+10x Pink Horrors (115 pts)
+  9 with Coruscating pink flames, Pink claws
+  1 with Instrument of Chaos, Coruscating pink flames, Pink claws
+10x Rubric Marines (190 pts)
+• 9x Rubric Marine
+    8 with Close combat weapon, Warpflamer
+    1 with Icon of Flame, Close combat weapon, Warpflamer
+• 1x Aspiring Sorcerer: Force weapon, Malefic Curse, Warpflame pistol
+5x Rubric Marines (100 pts)
+• 4x Rubric Marine
+    2 with Close combat weapon, Inferno boltgun
+    1 with Icon of Flame, Close combat weapon, Inferno boltgun
+    1 with Close combat weapon, Soulreaper cannon
+• 1x Aspiring Sorcerer: Force weapon, Malefic Curse, Warpflame pistol
+
+1x Chaos Rhino (80 pts): Armoured tracks, Havoc launcher, Inferno combi-bolter, Inferno combi-weapon
+10x Tzaangors (75 pts)
+• 1x Twistbray: Tzaangor blades
+• 9x Tzaangor: 9 with Tzaangor blades
+
+Created with newrecruit.eu v36.28
