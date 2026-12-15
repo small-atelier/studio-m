@@ -72,6 +72,7 @@
 .armylist .card header { display: flex; justify-content: space-between; align-items: baseline;
   border-bottom: 1.5px solid currentColor; padding-bottom: 1mm; }
 .armylist h2 { font-size: 10.5pt; margin: 0; text-transform: uppercase; letter-spacing: .02em; }
+.armylist h2 .variant { text-transform: none; font-weight: normal; letter-spacing: 0; }
 .armylist .pts { font-weight: bold; font-size: 10pt; white-space: nowrap; }
 .armylist .meta { font-size: 7.5pt; margin-top: .8mm; }
 .armylist table { width: 100%; border-collapse: collapse; margin: 1mm 0 0; font-size: inherit; }
@@ -116,8 +117,43 @@
   .armylist footer { margin: 1.2mm 0 0 !important; padding: .8mm 0 0 !important; border-top: .5px solid #000 !important; }
 }
 </style>
+{{- /* cards that share a title get what sets them apart: the weapons only some of them carry,
+  else the model count */ -}}
+{{- $info := newScratch -}}
+{{- range $keys -}}
+  {{- $c := ($groups.Get .).card -}}
+  {{- $names := slice }}{{ range $c.members }}{{ $names = $names | append .name }}{{ end -}}
+  {{- $wn := slice }}{{ range $c.weapons }}{{ if not (in $wn .name) }}{{ $wn = $wn | append .name }}{{ end }}{{ end -}}
+  {{- $u := index $c.members 0 -}}
+  {{- $m := $u.number | default 1 -}}
+  {{- if ne $u.type "model" -}}
+    {{- $sum := 0 -}}
+    {{- range $u.selections }}{{ if eq .type "model" }}{{ $sum = add $sum (.number | default 1) }}{{ end }}{{ end -}}
+    {{- if gt $sum 0 }}{{ $m = $sum }}{{ end -}}
+  {{- end -}}
+  {{- $info.Set . (dict "title" (delimit $names "|") "weapons" $wn "models" $m) -}}
+{{- end -}}
 {{- range $keys -}}
   {{- $g := $groups.Get . -}}
-  {{ partial "armylist/card.html" (dict "card" $g.card "skip" $skip "pts" $g.pts) }}
+  {{- $me := $info.Get . -}}
+  {{- $rivals := slice -}}
+  {{- range $keys }}{{ $o := $info.Get . }}{{ if eq $o.title $me.title }}{{ $rivals = $rivals | append $o }}{{ end }}{{ end -}}
+  {{- $label := "" -}}
+  {{- if gt (len $rivals) 1 -}}
+    {{- $own := slice -}}
+    {{- range $me.weapons -}}
+      {{- $w := . -}}
+      {{- $inAll := true -}}
+      {{- range $rivals }}{{ if not (in .weapons $w) }}{{ $inAll = false }}{{ end }}{{ end -}}
+      {{- if not $inAll }}{{ $own = $own | append $w }}{{ end -}}
+    {{- end -}}
+    {{- if $own -}}
+      {{- $label = delimit $own ", " -}}
+    {{- else -}}
+      {{- $counts := slice }}{{ range $rivals }}{{ $counts = $counts | append .models }}{{ end -}}
+      {{- if gt (len (uniq $counts)) 1 }}{{ $label = printf "%v models" $me.models }}{{ end -}}
+    {{- end -}}
+  {{- end }}
+  {{ partial "armylist/card.html" (dict "card" $g.card "skip" $skip "pts" $g.pts "label" $label) }}
 {{- end }}
 </div>

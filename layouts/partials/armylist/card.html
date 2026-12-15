@@ -1,5 +1,6 @@
 {{- /* One unit card. Context: dict "card" (collected by cards.html) "skip" (army-wide rule names)
-  "pts" (each copy's points; empty renders without points, used as the grouping key). */ -}}
+  "pts" (each copy's points; empty renders without points, used as the grouping key)
+  "label" (optional: what sets this card apart from others with the same title). */ -}}
 {{- $card := .card -}}{{- $pts := .pts -}}{{- $multi := $card.multi -}}
 {{- $members := $card.members -}}
 {{- $rev := slice -}}
@@ -54,7 +55,7 @@
   {{- end -}}
 {{- end -}}
 
-<section class="card"><header><h2>{{ $title }}</h2>{{ with $ptsText }}<span class="pts">{{ . }}</span>{{ end }}</header>
+<section class="card"><header><h2>{{ $title }}{{ with .label }} <span class="variant">· {{ . }}</span>{{ end }}</h2>{{ with $ptsText }}<span class="pts">{{ . }}</span>{{ end }}</header>
 {{- with $meta }}<div class="meta">{{ delimit . " · " }}</div>{{ end }}
 {{- with $card.stats }}
 <table class="stats"><tr><th class="name"></th>{{ range slice "M" "T" "Sv" "W" "LD" "OC" "InSv" }}<th>{{ . }}</th>{{ end }}</tr>

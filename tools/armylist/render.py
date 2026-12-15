@@ -155,16 +155,45 @@ def render_cards(cards, skip_rules):
     groups = {}
     for c in cards:
         groups.setdefault(render_card(c, skip_rules, []), []).append(c)
-    return "".join(render_card(g[0], skip_rules, [card_pts(c) for c in g])
-                   for g in groups.values())
+    groups = list(groups.values())
+    labels = variant_labels([g[0] for g in groups])
+    return "".join(render_card(g[0], skip_rules, [card_pts(c) for c in g], label)
+                   for g, label in zip(groups, labels))
+
+
+def variant_labels(cards):
+    """Cards that share a title get what sets them apart: the weapons only some of them carry,
+    else the model count."""
+    def title(c):
+        return tuple(m["name"] for m in c.members)
+
+    def weapons(c):
+        return list(dict.fromkeys(k[1] for k in c.collect()[1]))
+
+    labels = []
+    for c in cards:
+        rivals = [o for o in cards if title(o) == title(c)]
+        if len(rivals) < 2:
+            labels.append("")
+            continue
+        common = set.intersection(*(set(weapons(o)) for o in rivals))
+        own = [w for w in weapons(c) if w not in common]
+        if own:
+            labels.append(", ".join(own))
+        elif len({o.models(o.members[0]) for o in rivals}) > 1:
+            labels.append(f"{c.models(c.members[0])} models")
+        else:
+            labels.append("")
+    return labels
 
 
 def card_pts(card):
     return sum(total_pts(m) for m in card.members)
 
 
-def render_card(card, skip_rules, group_pts=None):
-    """group_pts: each copy's points ([] renders without points, for grouping)."""
+def render_card(card, skip_rules, group_pts=None, label=""):
+    """group_pts: each copy's points ([] renders without points, for grouping).
+    label: what sets this card apart from others with the same title."""
     stats, weapons, abilities, rules, tags = card.collect()
     e = html.escape
     multi = len(card.members) > 1
@@ -178,6 +207,8 @@ def render_card(card, skip_rules, group_pts=None):
         names += f" ×{len(group_pts)}"
         points = (f"{len(group_pts)} × {points}" if len(set(group_pts)) == 1
                   else " + ".join(map(str, group_pts)))
+    if label:
+        names += f' <span class="variant">· {e(label)}</span>'
     pts_html = f'<span class="pts">{points} pts</span>' if points else ""
     h = [f'<section class="card"><header><h2>{names}</h2>{pts_html}</header>']
     meta = [x for x in [sizes] + [e(t) for t in tags] if x]
@@ -245,6 +276,7 @@ h1 { font-size: 11pt; margin: 0 0 3mm; }
 .card header { display: flex; justify-content: space-between; align-items: baseline;
   border-bottom: 1.5px solid #000; padding-bottom: 1mm; }
 h2 { font-size: 10.5pt; margin: 0; text-transform: uppercase; letter-spacing: .02em; }
+h2 .variant { text-transform: none; font-weight: normal; letter-spacing: 0; }
 .pts { font-weight: bold; font-size: 10pt; white-space: nowrap; }
 .meta { font-size: 7.5pt; margin-top: .8mm; }
 table { width: 100%; border-collapse: collapse; margin-top: 1mm; }
