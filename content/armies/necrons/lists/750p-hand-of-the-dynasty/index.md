@@ -3,6 +3,8 @@ title: "750p — Hand of the Dynasty"
 date: 2026-12-15
 draft: false
 weight: 750
+description: "Four 10-strong squads, each with its own Leader, spread over objectives."
+format: "Incursion"
 newrecruit: "https://www.newrecruit.eu/app/list/W0BcZ"
 showPrint: false
 showDate: false

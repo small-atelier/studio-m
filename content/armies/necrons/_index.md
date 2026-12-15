@@ -44,7 +44,7 @@ Warhammer 40,000 (11th Edition) lists. Each one prints as unit cards.
 ### Notes
 - The owned + assembled pool tops out around **1,540p** (cheapest per-model split): every list through 1,500p is built from models already owned. 2,000p and 3,000p pull from the [Wishlist](roster/#wishlist).
 
-## Escalation League
+## Mythos Escalation League 2026
 
 Mythos 40K escalation league, September 2026 – January 2027 ([tournament page](https://ecksen.com/tournament/2555)). Casual/beginner-friendly, one round per calendar month, points climbing each round: Incursion through November, Strike Force from December. Primary detachment **Cursed Legion** (Destroyer Cult-heavy lists); **Hand of the Dynasty** for Warriors/Immortals-heavy lists with no Destroyer Cult presence.
 

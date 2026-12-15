@@ -1,8 +1,10 @@
 ---
-title: "1000p — October"
+title: "Round 2 — October"
 date: 2026-12-15
 draft: false
 weight: 1000
+description: "Round 1 core plus Technomancer (Murdermind), Immortals and a Reanimator."
+format: "Incursion"
 group: "escalation-league"
 showPrint: false
 showDate: false

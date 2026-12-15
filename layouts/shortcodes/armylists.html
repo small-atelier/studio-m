@@ -1,5 +1,5 @@
-{{- /* The army lists of this section (page bundles under lists/), sorted by weight (points):
-  title — total points from the NewRecruit JSON — NewRecruit link.
+{{- /* The army lists of this section (page bundles under lists/) as a table, sorted by weight (points):
+  list page | description | total points from the NewRecruit JSON | format | NewRecruit link.
   {{< armylists >}} lists the bundles without a `group` param; {{< armylists group="escalation-league" >}}
   lists those with that group. Usage: on an army's _index.md */ -}}
 {{- $group := .Get "group" | default "" -}}
@@ -7,17 +7,25 @@
 {{- range .Page.RegularPages.ByWeight -}}
   {{- if and (strings.Contains .File.Dir "/lists/") (eq (.Params.group | default "") $group) }}{{ $lists = $lists | append . }}{{ end -}}
 {{- end -}}
-<ul class="armylists">
+<table class="armylists">
+<thead><tr><th>List</th><th>Description</th><th style="text-align:right">Points</th><th>Format</th><th>NewRecruit</th></tr></thead>
+<tbody>
 {{- range $lists }}
-<li><a href="{{ .RelPermalink }}">{{ .Title }}</a>
+<tr>
+  <td><a href="{{ .RelPermalink }}">{{ .Title }}</a></td>
+  <td>{{ .Description }}</td>
+  <td style="text-align:right">
   {{- with .Resources.GetMatch "*.json" -}}
     {{- $total := 0 -}}
     {{- range (transform.Unmarshal .).roster.costs }}{{ if eq .name "pts" }}{{ $total = .value }}{{ end }}{{ end -}}
-    {{- " — " }}{{ $total }} pts
+    {{- $total -}}
   {{- else -}}
-    {{- " — " }}<em>export missing</em>
+    <em>export missing</em>
   {{- end -}}
-  {{- with .Params.newrecruit }} · <a href="{{ . }}">NewRecruit</a>{{ end -}}
-</li>
+  </td>
+  <td>{{ .Params.format }}</td>
+  <td>{{ with .Params.newrecruit }}<a href="{{ . }}">link</a>{{ else }}—{{ end }}</td>
+</tr>
 {{- end }}
-</ul>
+</tbody>
+</table>

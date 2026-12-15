@@ -1,8 +1,10 @@
 ---
-title: "1250p — Strike Force"
+title: "1250p"
 date: 2026-12-15
 draft: false
 weight: 1250
+description: "The 1000p list plus Cryptothralls, Tomb Blades and a Night Scythe."
+format: "Strike Force"
 newrecruit: "https://www.newrecruit.eu/app/list/Pwc71"
 showPrint: false
 showDate: false
@@ -12,7 +14,7 @@ showWordCount: false
 
 Strike Force.
 
-Detachment: **Cursed Legion** (Cold Fervour). Force disposition: Purge the Foe. Warlord: Overlord. Enhancement: Destroyer Ankh on the Overlord. Secondary: Bring It Down (1×2), Assassination (4 Characters). 15 units, 1245p.
+Detachment: **Cursed Legion** (Cold Fervour). Force disposition: Purge the Foe. Warlord: Overlord. Enhancement: Destroyer Ankh on the Overlord. Secondary: Bring It Down (1×2), Assassination (4 Characters).
 
 Skorpekh Lord leads the Skorpekh Destroyers; Cryptothralls attach to the Plasmancer.
 

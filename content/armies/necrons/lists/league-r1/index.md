@@ -1,8 +1,10 @@
 ---
-title: "750p — September"
+title: "Round 1 — September"
 date: 2026-12-15
 draft: false
 weight: 750
+description: "Ankh Overlord with the Lychguard, two Warrior squads, Destroyer Cult wing."
+format: "Incursion"
 group: "escalation-league"
 showPrint: false
 showDate: false

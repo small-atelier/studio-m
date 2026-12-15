@@ -1,8 +1,10 @@
 ---
-title: "1250p — November"
+title: "Round 3 — November"
 date: 2026-12-15
 draft: false
 weight: 1250
+description: "Second Overlord, Plasmancer, three Warrior squads and Scarab screens."
+format: "Incursion"
 group: "escalation-league"
 showPrint: false
 showDate: false

@@ -1,7 +1,9 @@
 ---
-title: "1500p — December"
+title: "Round 4 — December"
 date: 2026-12-13
 weight: 1500
+description: "Cursed Legion + Hand of the Dynasty, two Lokhust Destroyer units."
+format: "Strike Force"
 group: "escalation-league"
 showPrint: false
 showDate: false
